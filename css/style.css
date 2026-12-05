@@ -307,7 +307,10 @@ ul, ol { padding: 0; list-style: none; }
 .why__item p { color: var(--muted); font-size: 15px; }
 
 /* ---------- Team ---------- */
-.team { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.team { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+.team:not(.team--full) > .member { display: flex; flex-direction: column; }
+.team:not(.team--full) > .member .member__body { display: flex; flex-direction: column; flex: 1; }
+.team:not(.team--full) > .member .member__links { margin-top: auto; padding-top: 18px; }
 .member { --c: #5EEAD4; padding: 32px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); transition: border-color .3s, transform .4s var(--ease); }
 .member:hover { border-color: var(--border-2); transform: translateY(-4px); }
 .member__avatar, .member__photo { width: 84px; height: 84px; border-radius: 50%; margin-bottom: 22px; }

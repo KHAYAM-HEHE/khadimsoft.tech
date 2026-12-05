@@ -1,5 +1,46 @@
 [
   {
+    "id": "abu-bakar",
+    "name": "Abu Bakar",
+    "initials": "AB",
+    "role": "Co-Founder",
+    "photo": "",
+    "short": "Co-founded KhadimSoft and shapes the company's vision and direction.",
+    "bio": "Abu Bakar is a co-founder of KhadimSoft and shapes the company's vision and direction, from the services we offer to the products we build.",
+    "skills": [],
+    "links": { "linkedin": "https://www.linkedin.com/in/abubakarsiddeeq/" }
+  },
+  {
+    "id": "ali-akbar",
+    "name": "Ali Akbar",
+    "initials": "AA",
+    "role": "Chief Technology Officer",
+    "photo": "",
+    "short": "Leads engineering and system design across our products and client work.",
+    "bio": "Ali leads KhadimSoft's technology and engineering. He's a backend and systems engineer working across C++, Java, Spring Boot, Go and Rust, and builds backend services for dispatch and outsourcing systems at c2o. He was a Global Nominee in the NASA Space Apps Challenge. His projects include Wanderer, which spots moving objects in NASA SPHEREx sky images; a C++-ranked arXiv search engine with a 3D interface; and RideFlow, a ride-management platform with blockchain logging. He has also worked on satellite-navigation software for a Chinese SBAS project at NASTP, and studies Software Engineering at NUST.",
+    "skills": ["C++", "Java", "Spring Boot", "Go", "Rust", "React", "Docker"],
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/ali-akbar-se",
+      "github": "https://github.com/fromearth03",
+      "website": "https://aliakbar.systems"
+    }
+  },
+  {
+    "id": "zeeshan-abbas",
+    "name": "Zeeshan Abbas",
+    "initials": "ZA",
+    "role": "Systems Architect",
+    "photo": "",
+    "short": "Designs the architecture behind our platforms, from full-stack apps to multi-agent AI.",
+    "bio": "Zeeshan is a full-stack and AI engineer. He works as a Generative AI Engineer at Xoksis and a Machine Learning Engineer at EmbedAIOT, and previously built backends at the startup Bloodshare. His projects include Synapse, a LangGraph multi-agent research assistant; SafeStep AI, which detects falls for elderly people from phone motion data; and Converza, a real-time messaging and video-calling app. He studies Artificial Intelligence at NUST.",
+    "skills": ["React", "Next.js", "Node.js", "TypeScript", "Spring Boot", "LangGraph", "Docker"],
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/muhammad-zeeshan-abbas-82076a36b/",
+      "github": "https://github.com/zeeshan-890",
+      "website": "https://www.zeeshanabbas.tech/"
+    }
+  },
+  {
     "id": "ammar",
     "name": "Muhammad Ammar Hussain",
     "initials": "MA",

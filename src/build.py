@@ -244,6 +244,7 @@ def member_card(m, full=False, delay=0):
     links_html = f'<div class="member__links">{links}</div>' if links else ""
     text = m["bio"] if full else m["short"]
     skills = "".join(f"<li>{e(x)}</li>" for x in (m["skills"] if full else m["skills"][:4]))
+    skills_html = f'<ul class="chips chips--sm">{skills}</ul>' if skills else ""
     cls = "member spot reveal" + (" member--full" if full else "")
     return f"""<article class="{cls}" id="{e(m["id"])}" style="--d:{delay}">
   {avatar}
@@ -251,7 +252,7 @@ def member_card(m, full=False, delay=0):
     <h3>{e(m["name"])}</h3>
     <p class="member__role">{e(m["role"])}</p>
     <p class="member__text">{e(text)}</p>
-    <ul class="chips chips--sm">{skills}</ul>
+    {skills_html}
     {links_html}
   </div>
 </article>"""
@@ -335,7 +336,7 @@ def build_home():
         f'<div class="why__item reveal" style="--d:{i}"><span class="why__icon">{icon(ic)}</span><h3>{e(t)}</h3><p>{e(d)}</p></div>'
         for i, (ic, t, d) in enumerate(WHY)
     )
-    team = "".join(member_card(m, delay=i) for i, m in enumerate(TEAM)) + join_card(len(TEAM))
+    team = "".join(member_card(m, delay=i) for i, m in enumerate(TEAM))
 
     body = f"""
 <section class="hero">
