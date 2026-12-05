@@ -1,16 +1,40 @@
 # khadimsoft.tech
 
-The KhadimSoft website: plain HTML, CSS and JavaScript. It has no build step, so any static host can serve this folder as it is.
+The KhadimSoft website. It's a static site hosted on GitHub Pages, with its pages generated from data files by a small Python script.
+
+## Editing content
+
+All text is stored in `src/data/`:
+
+| File | What it holds |
+|---|---|
+| `src/data/team.json` | Team members: name, role, bio, skills, photo, LinkedIn/GitHub |
+| `src/data/services.json` | The 3 practices and every service page (copy, deliverables, FAQ…) |
+| `src/data/products.json` | Apps and games, plus their Google Play links once they're live |
+
+After editing, rebuild and publish:
 
 ```
-index.html        Landing page (Services, Products, Team, Contact)
-privacy.html      Privacy policy (link this in Google Play Console)
-404.html          Not-found page
-css/style.css     All styles
-js/main.js        Mobile menu, scroll reveal, footer year
-assets/           Logo, favicons, LinkedIn/social share image (og-image.png)
-CNAME             Custom domain for GitHub Pages
-robots.txt, sitemap.xml, site.webmanifest
+python src/build.py
+git add -A && git commit -m "Update content" && git push
+```
+
+GitHub Pages republishes the site within about a minute.
+
+- **Add a team member:** copy an entry in `team.json`. For a photo, put a square image in `assets/team/` and set `"photo": "/assets/team/name.jpg"`.
+- **Launch an app:** in `products.json`, set `"link"` to the Play Store URL and `"status"` to `"Available now"`.
+- **Add a service:** add an entry to `services.json`. The build creates its page, menu link, footer link and sitemap entry.
+
+## Structure
+
+```
+src/build.py        Page generator (layout and templates)
+src/make_icons.py   Regenerates PNG icons and the social share image (needs Pillow and numpy)
+src/data/           Content
+css/style.css       Styles and animations
+js/main.js          Hero network animation, scroll reveals, menus, filters, contact form
+assets/             Logo (logo.svg, logo-1024.png), favicons, og-image.png
+index.html, services/, about/, contact/, privacy.html, 404.html   Generated pages; don't edit by hand
 ```
 
 ## Preview locally
@@ -20,33 +44,15 @@ python -m http.server 8000
 ```
 Then open http://localhost:8000
 
-## Deploy (free): GitHub Pages
+## Hosting
 
-1. Create a GitHub repo (for example `khadimsoft.tech`) and push this folder to it.
-2. In the repo, open **Settings → Pages**, set **Source** to `Deploy from a branch`, and choose `main` / `/ (root)`.
-3. At your domain registrar, add these DNS records for `khadimsoft.tech`:
-   - `A` records for `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - `CNAME` for `www` → `<your-github-username>.github.io`
-4. Back in **Settings → Pages**, confirm the custom domain and tick **Enforce HTTPS** once it is available.
+- **GitHub Pages:** repo `KHAYAM-HEHE/khadimsoft.tech`, branch `main`, served from the root. `CNAME` sets the custom domain.
+- **DNS (get.tech):** `@` has A records pointing to 185.199.108–111.153, and `www` is a CNAME to `khayam-hehe.github.io`.
+- **Subdomains:** each app can have its own DNS record. `portfolio.khadimsoft.tech` is hosted separately; leave its record alone.
+- **Email:** ImprovMX forwards `hello@khadimsoft.tech` (MX and SPF records are already set).
 
-Cloudflare Pages and Netlify also work: point them at this folder, then follow their custom-domain steps. You can delete `CNAME` if you don't use GitHub Pages.
-
-## Subdomains for apps
-
-Every app can have its own subdomain, such as `quran.khadimsoft.tech`, `geekarena.khadimsoft.tech` or `mic.khadimsoft.tech`. For each one, add a `CNAME` (or `A`) DNS record that points the subdomain at wherever that app is hosted. The main site does not need any changes.
-
-## Google Play developer account
+## Google Play and LinkedIn
 
 - **Website:** `https://khadimsoft.tech`
-- **Privacy policy URL:** `https://khadimsoft.tech/privacy.html`. Before you publish each app, add an app-specific section or page that matches its Play "Data safety" form.
-- **Developer email:** set up `hello@khadimsoft.tech`. Zoho Mail has a free plan, Cloudflare Email Routing can forward to Gmail for free, and Google Workspace is a paid option. Google may verify that the website belongs to you through Search Console.
-
-## LinkedIn
-
-When you share `https://khadimsoft.tech`, LinkedIn shows `assets/og-image.png` as the preview image. Use `assets/icon-512.png` as the company-page logo. If LinkedIn shows an old preview, refresh it with the LinkedIn Post Inspector.
-
-## Editing content
-
-- **Team:** in `index.html`, find `TEAM MEMBER TEMPLATE` and copy that block once for each person. Put photos in `assets/team/`.
-- **Launching an app:** in the matching product card, replace the "Coming soon" pill with the Play Store link. The comment above the products grid shows the exact markup.
-- **Email address:** search for `hello@khadimsoft.tech` and replace it if you use a different address.
+- **Privacy policy:** `https://khadimsoft.tech/privacy.html`
+- **LinkedIn logo:** `assets/icon-512.png`. The link preview image is `assets/og-image.png`.

@@ -1,0 +1,41 @@
+[
+  {
+    "id": "quran-hadith-scroll",
+    "name": "Quran & Hadith Scroll",
+    "tag": "Faith · Reading",
+    "icon": "book",
+    "color": "#4ADE80",
+    "color2": "#5EEAD4",
+    "desc": "A calm, focused way to read the Quran and authentic Hadith, one verse at a time. Built for daily reflection, not endless scrolling.",
+    "features": ["Distraction-free reading", "Quran and Hadith in one place", "Built for a daily habit"],
+    "status": "In development",
+    "platform": "Android",
+    "link": ""
+  },
+  {
+    "id": "geek-arena",
+    "name": "Geek Arena",
+    "tag": "Game · Multiplayer",
+    "icon": "swords",
+    "color": "#A78BFA",
+    "color2": "#38BDF8",
+    "desc": "A one-on-one arena for geeks. Challenge anyone head-to-head in battles of knowledge, logic and speed, then climb the ranks.",
+    "features": ["1v1 head-to-head battles", "Rankings and ladders", "Made for geeks"],
+    "status": "In development",
+    "platform": "Android",
+    "link": ""
+  },
+  {
+    "id": "mic",
+    "name": "MIC: Man In Charge",
+    "tag": "Game · Strategy",
+    "icon": "target",
+    "color": "#FBBF24",
+    "color2": "#F472B6",
+    "desc": "A spy-operative geopolitical strategy game. Run espionage operations, negotiate with rival nations and manage resources against adaptive AI opponents.",
+    "features": ["Espionage and covert ops", "Diplomacy and resource management", "Adaptive AI rivals"],
+    "status": "In development",
+    "platform": "Android",
+    "link": ""
+  }
+]

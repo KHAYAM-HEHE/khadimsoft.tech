@@ -1,0 +1,13 @@
+[
+  {
+    "id": "ammar",
+    "name": "Muhammad Ammar Hussain",
+    "initials": "MA",
+    "role": "Backend & AI Engineer",
+    "photo": "",
+    "short": "Builds the backend services, data pipelines and AI systems behind our products.",
+    "bio": "Ammar builds backend services, APIs and applied-AI systems. At Pakistan's National Information Technology Board he helped build and deploy an AI-powered backend for the National Jobs Portal, including a RabbitMQ-based pipeline that cut per-CV processing time by about 45%. He works on PatentScan.ai, an AI patent-search platform, and builds Claude-powered video automation pipelines. He leads development of MIC (Man In Charge) and studies Computer Science at NUST.",
+    "skills": ["Python", "FastAPI", "ASP.NET Core", "LLMs & RAG", "RabbitMQ / Kafka", "PostgreSQL", "Docker"],
+    "links": { "linkedin": "", "github": "" }
+  }
+]
