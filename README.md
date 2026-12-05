@@ -29,11 +29,12 @@ GitHub Pages republishes the site within about a minute.
 
 ```
 src/build.py        Page generator (layout and templates)
-src/make_icons.py   Regenerates PNG icons and the social share image (needs Pillow and numpy)
+src/render_images.py  Regenerates PNG icons, logo-1024.png and og-image.png via headless Edge/Chrome (needs `pip install websockets`)
+src/images/og.html  Layout of the social share image
 src/data/           Content
 css/style.css       Styles and animations
-js/main.js          Hero network animation, scroll reveals, menus, filters, contact form
-assets/             Logo (logo.svg, logo-1024.png), favicons, og-image.png
+js/main.js          Menu, process line, service filter, contact form
+assets/             Logo (logo.svg, logo-white.svg, logo-1024.png), app icon (favicon.svg + PNGs), og-image.png
 index.html, services/, about/, contact/, privacy.html, 404.html   Generated pages; don't edit by hand
 ```
 
@@ -55,4 +56,4 @@ Then open http://localhost:8000
 
 - **Website:** `https://khadimsoft.tech`
 - **Privacy policy:** `https://khadimsoft.tech/privacy.html`
-- **LinkedIn logo:** `assets/icon-512.png`. The link preview image is `assets/og-image.png`.
+- **LinkedIn logo:** `assets/icon-512.png` (square). The full wordmark is `assets/logo-1024.png`, and the link preview image is `assets/og-image.png`.

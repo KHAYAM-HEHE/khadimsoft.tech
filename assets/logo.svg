@@ -1,10 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-label="KhadimSoft">
-  <defs>
-    <linearGradient id="g" x1="14" y1="6" x2="36" y2="34" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#5EEAD4"/><stop offset=".55" stop-color="#38BDF8"/><stop offset="1" stop-color="#818CF8"/>
-    </linearGradient>
-  </defs>
-  <rect x="6" y="6" width="6.5" height="28" rx="3.25" fill="#EDF0F5"/>
-  <path d="M32.5 7.5L18.5 20l14 12.5" fill="none" stroke="url(#g)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="31" cy="20" r="3.4" fill="url(#g)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 12 556 282" role="img" aria-label="KhadimSoft">
+  <g fill="none" stroke="#0d0d0d" stroke-width="16" stroke-linecap="square" stroke-linejoin="miter"><path d="M28 28v84M90 28L44 70l46 42"/><path d="M118 28v84M168 28v84M118 70h50"/><path d="M200 112V28h53v84M200 72h53"/><path d="M288 28h32q18 0 18 18v48q0 18-18 18h-32z"/><path d="M372 28h46M395 28v84M372 112h46"/><path d="M452 112V28l31 46 31-46v84"/></g>
+  <path fill="#ff4a1c" d="M20 286L21 163L70 160L69 199C95 170 120 156 160 156C260 158 340 180 410 178C470 176 520 160 560 116C552 150 520 190 459 214C400 236 300 238 230 230C170 224 130 214 105 214C80 220 50 250 20 286Z"/>
 </svg>

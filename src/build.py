@@ -71,24 +71,47 @@ def icon(name, cls="ico"):
     return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>'
 
 
-def logo_mark(uid, cls="logo-mark"):
-    return (
-        f'<svg class="{cls}" viewBox="0 0 40 40" aria-hidden="true">'
-        f'<defs><linearGradient id="lg-{uid}" x1="14" y1="6" x2="36" y2="34" gradientUnits="userSpaceOnUse">'
-        '<stop offset="0" stop-color="#5EEAD4"/><stop offset=".55" stop-color="#38BDF8"/><stop offset="1" stop-color="#818CF8"/>'
-        "</linearGradient></defs>"
-        '<rect class="lm-bar" x="6" y="6" width="6.5" height="28" rx="3.25" fill="currentColor"/>'
-        f'<path class="lm-chev" d="M32.5 7.5L18.5 20l14 12.5" fill="none" stroke="url(#lg-{uid})" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>'
-        f'<circle class="lm-dot" cx="31" cy="20" r="3.4" fill="url(#lg-{uid})"/>'
-        "</svg>"
-    )
+WORD = ('<path d="M28 28v84M90 28L44 70l46 42"/><path d="M118 28v84M168 28v84M118 70h50"/>'
+        '<path d="M200 112V28h53v84M200 72h53"/><path d="M288 28h32q18 0 18 18v48q0 18-18 18h-32z"/>'
+        '<path d="M372 28h46M395 28v84M372 112h46"/><path d="M452 112V28l31 46 31-46v84"/>')
+BLADE = ("M20 286L21 163L70 160L69 199C95 170 120 156 160 156C260 158 340 180 410 178C470 176 520 160 560 116"
+         "C552 150 520 190 459 214C400 236 300 238 230 230C170 224 130 214 105 214C80 220 50 250 20 286Z")
 
 
-def brand(uid):
-    return f'<a class="brand" href="/" aria-label="KhadimSoft home">{logo_mark(uid)}<span class="brand__name">Khadim<span>Soft</span></span></a>'
+def logo_mark():
+    return (f'<svg class="logo" viewBox="12 12 556 282" aria-hidden="true"><g class="logo__word">{WORD}</g>'
+            f'<path class="logo__blade" d="{BLADE}"/></svg>')
+
+
+def brand():
+    return f'<a class="brand" href="/" aria-label="KhadimSoft home">{logo_mark()}</a>'
+
+
+BIGMARK = f'<svg class="blade" viewBox="18 112 546 178" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="{BLADE}"/></svg>'
+
+EMBLEMS = {
+    "book": '<path d="M60 34c-10-8-26-10-42-8v58c16-2 32 0 42 8z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>'
+            '<path d="M60 34c10-8 26-10 42-8v58c-16-2-32 0-42 8z" fill="currentColor"/>'
+            '<path d="M28 42h20M28 52h22M28 62h18M28 72h21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>'
+            '<path d="M84 26h14v36l-7-6-7 6z" fill="var(--red)"/>',
+    "swords": '<path d="M16 28l34 32-34 32" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="square"/>'
+              '<path d="M104 28L70 60l34 32" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="square"/>'
+              '<path d="M60 42l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="var(--red)"/>',
+    "target": '<circle cx="60" cy="60" r="42" fill="none" stroke="currentColor" stroke-width="5"/>'
+              '<circle cx="60" cy="60" r="22" fill="none" stroke="currentColor" stroke-width="5"/>'
+              '<path d="M60 6v24M60 90v24M6 60h24M90 60h24" stroke="currentColor" stroke-width="5"/>'
+              '<circle cx="60" cy="60" r="8" fill="var(--red)"/>',
+}
+
+
+def emblem(name):
+    return f'<svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">{EMBLEMS[name]}</svg>'
 
 
 # --------------------------------------------------------------------------- layout
+FONTS = "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@700;800&display=swap"
+
+
 def head(title, desc, path, extra=""):
     url = SITE + path
     return f"""<!DOCTYPE html>
@@ -100,7 +123,8 @@ def head(title, desc, path, extra=""):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#07090D">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120d0b" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KhadimSoft">
 <meta property="og:title" content="{e(title)}">
@@ -118,39 +142,34 @@ def head(title, desc, path, extra=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/css/style.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="{FONTS}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="{FONTS}"></noscript>
 {extra}</head>"""
 
 
 def header(active=""):
     cols = ""
     for c in CATEGORIES:
-        links = "".join(
-            f'<a class="mega__link" href="/services/{s["slug"]}/">{icon(s["icon"])}<span>{e(s["title"])}</span></a>'
-            for s in SERVICES if s["category"] == c["id"]
-        )
-        cols += f'<div class="mega__col" style="--c:{c["color"]}"><p class="mega__title">{e(c["name"])}</p>{links}</div>'
+        links = "".join(f'<a class="mega__link" href="/services/{s["slug"]}/">{e(s["title"])}</a>'
+                        for s in SERVICES if s["category"] == c["id"])
+        cols += f'<div><p class="mega__title">{e(c["name"])}</p>{links}</div>'
 
     def cur(key):
         return ' aria-current="page"' if active == key else ""
 
     return f"""<a class="skip" href="#main">Skip to content</a>
-<div class="progress" aria-hidden="true"></div>
 <header class="nav">
-  <div class="container nav__inner">
-    {brand("nav")}
+  <div class="wrap nav__inner">
+    {brand()}
     <nav class="nav__menu" id="nav-menu" aria-label="Primary">
-      <div class="nav__item has-mega">
-        <a class="nav__link" href="/services/"{cur("services")}>Services {icon("chev", "ico ico--xs")}</a>
-        <div class="mega"><div class="mega__inner">{cols}
-          <a class="mega__all" href="/services/">View all {len(SERVICES)} services {icon("arrow", "ico ico--sm")}</a>
-        </div></div>
+      <div class="has-mega">
+        <a class="nav__link" href="/services/"{cur("services")}>Services {icon("chev")}</a>
+        <div class="mega"><div class="mega__inner">{cols}<a class="go mega__all" href="/services/">All {len(SERVICES)} services {icon("arrow", "ico ico--sm")}</a></div></div>
       </div>
       <a class="nav__link" href="/#products">Products</a>
       <a class="nav__link" href="/about/"{cur("about")}>About</a>
       <a class="nav__link" href="/about/#team">Team</a>
-      <a class="btn btn--sm nav__cta" href="/contact/"{cur("contact")}>Start a project</a>
+      <a class="btn btn--sm" href="/contact/">Start a project</a>
     </nav>
     <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span></button>
   </div>
@@ -161,24 +180,21 @@ def footer():
     cols = ""
     for c in CATEGORIES:
         links = "".join(f'<a href="/services/{s["slug"]}/">{e(s["title"])}</a>' for s in SERVICES if s["category"] == c["id"])
-        cols += f'<div class="footer__col"><p class="footer__title">{e(c["name"])}</p>{links}</div>'
+        cols += f'<div class="footer__col"><h4>{e(c["name"])}</h4>{links}</div>'
     return f"""<footer class="footer">
-  <div class="container">
+  <div class="wrap">
     <div class="footer__top">
-      <div class="footer__brand">
-        {brand("foot")}
-        <p>Software built to serve. AI systems, apps, web platforms and creative work from one team.</p>
-        <a class="footer__mail" href="mailto:{EMAIL}">{icon("mail", "ico ico--sm")}{EMAIL}</a>
+      <div class="footer__about">
+        {brand()}
+        <p>A software and creative studio from Islamabad. AI systems, apps, web platforms, ads and video.</p>
+        <a class="mail" href="mailto:{EMAIL}">{EMAIL}</a>
       </div>
       {cols}
-      <div class="footer__col"><p class="footer__title">Company</p>
+      <div class="footer__col"><h4>Company</h4>
         <a href="/about/">About</a><a href="/about/#team">Team</a><a href="/#products">Products</a><a href="/contact/">Contact</a><a href="/privacy.html">Privacy policy</a>
       </div>
     </div>
-    <div class="footer__bottom">
-      <p>© <span data-year>{datetime.date.today().year}</span> KhadimSoft. All rights reserved.</p>
-      <p>khadimsoft.tech</p>
-    </div>
+    <div class="footer__bottom"><p>© <span data-year>{datetime.date.today().year}</span> KhadimSoft</p><p>khadimsoft.tech</p></div>
   </div>
 </footer>
 <script src="/js/main.js" defer></script>
@@ -192,226 +208,156 @@ def page(title, desc, path, body, active="", extra_head=""):
 
 
 # --------------------------------------------------------------------------- components
-def orbs():
-    return '<div class="orbs" aria-hidden="true"><span></span><span></span><span></span></div><div class="gridbg" aria-hidden="true"></div>'
+def sec_head(title, sub=""):
+    sub_html = f"<p>{sub}</p>" if sub else ""
+    return f'<div class="head"><h2>{title}</h2>{sub_html}</div>'
 
 
 def cta_band():
-    return f"""<section class="section"><div class="container">
-  <div class="cta reveal">
-    <div class="cta__glow" aria-hidden="true"></div>
-    <div class="cta__text">
-      <p class="eyebrow">Let's build</p>
-      <h2>Have a project in mind?</h2>
-      <p>Tell us what you're building. We'll get back to you within a day or two with next steps.</p>
-    </div>
-    <div class="cta__actions">
-      <a class="btn btn--lg" href="/contact/">Start a project {icon("arrow", "ico ico--sm")}</a>
-      <a class="btn btn--ghost btn--lg" href="mailto:{EMAIL}">Email us</a>
-    </div>
+    return f"""<section class="band band--red"><div class="wrap cta">
+  <h2>Have a project in mind?</h2>
+  <div>
+    <p>Tell us what you're building. We'll reply within a day or two with next steps.</p>
+    <div class="cta__actions"><a class="btn" href="/contact/">Start a project {icon("arrow", "ico ico--sm")}</a><a class="go" href="mailto:{EMAIL}">{EMAIL}</a></div>
   </div>
 </div></section>"""
 
 
-def section_head(eyebrow, title, sub="", center=False):
-    cls = "section__head reveal" + (" section__head--center" if center else "")
-    sub_html = f'<p class="section__sub">{sub}</p>' if sub else ""
-    return f'<header class="{cls}"><p class="eyebrow">{eyebrow}</p><h2>{title}</h2>{sub_html}</header>'
+def route(steps):
+    items = "".join(f'<li><span class="stop" aria-hidden="true"></span><h3>{e(s["t"])}</h3><p>{e(s["d"])}</p></li>' for s in steps)
+    return f'<div class="route"><ol>{items}</ol></div>'
 
 
-def service_card(s, delay=0):
-    c = CATS[s["category"]]
-    return f"""<a class="svc-card spot reveal" href="/services/{s["slug"]}/" data-cat="{s["category"]}" style="--c:{c["color"]};--d:{delay}">
-  <span class="svc-card__icon">{icon(s["icon"])}</span>
-  <span class="svc-card__cat">{e(c["name"])}</span>
-  <h3>{e(s["title"])}</h3>
-  <p>{e(s["blurb"])}</p>
-  <span class="svc-card__more">Learn more {icon("arrow", "ico ico--sm")}</span>
-</a>"""
-
-
-def member_card(m, full=False, delay=0):
+def member(m, full=False):
     if m.get("photo"):
-        avatar = f'<img class="member__photo" src="{e(m["photo"])}" alt="{e(m["name"])}" loading="lazy">'
+        pic = f'<img class="member__photo" src="{e(m["photo"])}" alt="{e(m["name"])}" loading="lazy">'
     else:
-        avatar = f'<div class="member__avatar" aria-hidden="true"><span>{e(m["initials"])}</span></div>'
-    links = ""
+        pic = f'<div class="mono" aria-hidden="true">{e(m["initials"])}</div>'
     labels = {"linkedin": "LinkedIn", "github": "GitHub", "website": "Website"}
-    for key, label in labels.items():
-        url = m.get("links", {}).get(key)
-        if url:
-            links += f'<a href="{e(url)}" target="_blank" rel="noopener">{label} {icon("ext", "ico ico--xs")}</a>'
+    links = "".join(f'<a href="{e(m["links"][k])}" target="_blank" rel="noopener">{v}</a>'
+                    for k, v in labels.items() if m.get("links", {}).get(k))
     links_html = f'<div class="member__links">{links}</div>' if links else ""
-    text = m["bio"] if full else m["short"]
-    skills = "".join(f"<li>{e(x)}</li>" for x in (m["skills"] if full else m["skills"][:4]))
-    skills_html = f'<ul class="chips chips--sm">{skills}</ul>' if skills else ""
-    cls = "member spot reveal" + (" member--full" if full else "")
-    return f"""<article class="{cls}" id="{e(m["id"])}" style="--d:{delay}">
-  {avatar}
+    skills = m["skills"] if full else m["skills"][:4]
+    skills_html = f'<p class="member__skills">{e(", ".join(skills))}</p>' if skills else ""
+    return f"""<article class="member" id="{e(m["id"])}">
+  {pic}
   <div class="member__body">
     <h3>{e(m["name"])}</h3>
     <p class="member__role">{e(m["role"])}</p>
-    <p class="member__text">{e(text)}</p>
+    <p class="member__text">{e(m["bio"] if full else m["short"])}</p>
     {skills_html}
     {links_html}
   </div>
 </article>"""
 
 
-def join_card(delay=0):
-    return f"""<article class="member member--open reveal" style="--d:{delay}">
-  <div class="member__avatar member__avatar--open" aria-hidden="true">{icon("plus")}</div>
+def join_row():
+    return """<article class="member member--open">
+  <div class="mono" aria-hidden="true">+</div>
   <div class="member__body">
-    <h3>This could be you</h3>
-    <p class="member__role">We're growing</p>
-    <p class="member__text">Developers, designers, editors and creators who like shipping real things: <a href="/contact/">get in touch</a>.</p>
+    <h3>Join us</h3>
+    <p class="member__text">We're looking for developers, designers, editors and creators who like shipping real things. <a href="/contact/">Get in touch</a>.</p>
   </div>
 </article>"""
 
 
-def product_card(p, delay=0):
-    feats = "".join(f'<li>{icon("check", "ico ico--xs")}{e(f)}</li>' for f in p["features"])
-    if p.get("link"):
-        foot_right = f'<a class="btn btn--sm" href="{e(p["link"])}" target="_blank" rel="noopener">Get it on Google Play</a>'
-    else:
-        foot_right = f'<span class="product__platform">{e(p["platform"])}</span>'
-    return f"""<article class="product tilt reveal" id="{e(p["id"])}" style="--c:{p["color"]};--c2:{p["color2"]};--d:{delay}">
-  <div class="product__art" aria-hidden="true">
-    <div class="product__ring"></div><div class="product__ring product__ring--2"></div>
-    <span class="product__icon">{icon(p["icon"])}</span>
-  </div>
-  <div class="product__body">
-    <p class="product__tag">{e(p["tag"])}</p>
-    <h3>{e(p["name"])}</h3>
-    <p class="product__desc">{e(p["desc"])}</p>
-    <ul class="product__feats">{feats}</ul>
-    <div class="product__foot"><span class="status"><span class="status__dot"></span>{e(p["status"])}</span>{foot_right}</div>
-  </div>
+def product(p):
+    feats = "".join(f"<li>{e(f)}</li>" for f in p["features"])
+    right = (f'<a class="btn btn--sm" href="{e(p["link"])}" target="_blank" rel="noopener">Get it on Google Play</a>'
+             if p.get("link") else f'<span>{e(p["platform"])}</span>')
+    return f"""<article class="product" id="{e(p["id"])}">
+  {emblem(p["icon"])}
+  <p class="product__tag">{e(p["tag"])}</p>
+  <h3>{e(p["name"])}</h3>
+  <p class="product__desc">{e(p["desc"])}</p>
+  <ul class="product__feats">{feats}</ul>
+  <div class="product__foot"><b>{e(p["status"])}</b>{right}</div>
 </article>"""
 
 
-def process_steps(steps):
-    items = "".join(
-        f'<li class="step reveal" style="--d:{i}"><span class="step__num">{i + 1:02d}</span><h3>{e(s["t"])}</h3><p>{e(s["d"])}</p></li>'
-        for i, s in enumerate(steps)
-    )
-    return f'<div class="process"><div class="process__line" aria-hidden="true"></div><ol class="steps">{items}</ol></div>'
+def service_row(s):
+    c = CATS[s["category"]]
+    return f"""<a class="row" href="/services/{s["slug"]}/" data-cat="{s["category"]}">
+  <h3>{e(s["title"])}</h3><span class="row__cat">{e(c["name"])}</span><p>{e(s["blurb"])}</p>{icon("arrow")}
+</a>"""
 
 
 # --------------------------------------------------------------------------- pages
-TECH = ["Python", "FastAPI", "ASP.NET Core", "React", "Node.js", "PostgreSQL", "MongoDB", "Docker", "RabbitMQ",
-        "Kafka", "Claude", "OpenAI", "Ollama", "Android", "Flutter", "Figma", "Premiere Pro", "After Effects"]
-
-WHY = [
-    ("sparkles", "AI-first, not AI-washed", "We use AI where it genuinely saves time or adds value, and we'll tell you honestly when it doesn't."),
-    ("users", "One team, end to end", "Strategy, design, engineering and content under one roof, so nothing gets lost between agencies."),
-    ("rocket", "We ship our own products", "We build and launch our own apps, so we know what it takes to reach the store and keep going."),
-    ("key", "You own everything", "Code, designs and assets are yours, with documentation and a clean handover."),
+VALUES = [
+    ("AI where it helps", "We use AI where it saves time or adds real value, and tell you plainly when it doesn't."),
+    ("One team, start to finish", "Strategy, design, engineering and content in one place, so nothing gets lost between agencies."),
+    ("We ship our own products", "We build and launch our own apps, so we know what it takes to reach the store and keep going."),
+    ("You own everything", "Code, designs and assets are yours, with documentation and a clean handover."),
 ]
 
 HOME_PROCESS = [
     {"t": "Discover", "d": "We learn your goals, users and constraints, and agree on what success looks like."},
     {"t": "Design", "d": "Flows, architecture and visuals, reviewed with you before we build."},
-    {"t": "Build", "d": "Short iterations with working demos, so you see progress every week."},
-    {"t": "Launch & grow", "d": "We ship, measure and keep improving, with support after launch."},
+    {"t": "Build", "d": "Short iterations with a working demo every week."},
+    {"t": "Launch", "d": "We ship, measure and keep improving, with support after launch."},
 ]
 
 
+def values_html():
+    return '<div class="values">' + "".join(f"<div><h3>{e(t)}</h3><p>{e(d)}</p></div>" for t, d in VALUES) + "</div>"
+
+
 def build_home():
-    marquee_items = "".join(f"<li>{e(t)}</li>" for t in TECH)
     practices = ""
-    for i, c in enumerate(CATEGORIES):
+    for c in CATEGORIES:
         svcs = [s for s in SERVICES if s["category"] == c["id"]]
-        links = "".join(f'<li><a href="/services/{s["slug"]}/">{icon(s["icon"], "ico ico--sm")}<span>{e(s["title"])}</span>{icon("arrow", "ico ico--xs arrow")}</a></li>' for s in svcs)
-        practices += f"""<article class="practice spot reveal" style="--c:{c["color"]};--d:{i}">
-  <div class="practice__head"><span class="practice__num">0{i + 1}</span><span class="practice__count">{len(svcs)} services</span></div>
+        links = "".join(f'<a href="/services/{s["slug"]}/"><span>{e(s["title"])}</span>{icon("arrow", "ico ico--sm")}</a>' for s in svcs)
+        practices += f"""<article class="practice">
   <h3>{e(c["name"])}</h3>
   <p class="practice__tag">{e(c["tagline"])}</p>
   <p class="practice__desc">{e(c["description"])}</p>
-  <ul class="practice__list">{links}</ul>
-  <a class="practice__more" href="/services/#{c["id"]}">Explore {e(c["name"])} {icon("arrow", "ico ico--sm")}</a>
+  <div class="links">{links}</div>
+  <a class="go" href="/services/#{c["id"]}">{len(svcs)} services {icon("arrow", "ico ico--sm")}</a>
 </article>"""
-    products = "".join(product_card(p, i) for i, p in enumerate(PRODUCTS))
-    why = "".join(
-        f'<div class="why__item reveal" style="--d:{i}"><span class="why__icon">{icon(ic)}</span><h3>{e(t)}</h3><p>{e(d)}</p></div>'
-        for i, (ic, t, d) in enumerate(WHY)
-    )
-    team = "".join(member_card(m, delay=i) for i, m in enumerate(TEAM))
-
     body = f"""
 <section class="hero">
-  <canvas class="hero__canvas" aria-hidden="true"></canvas>
-  {orbs()}
-  <div class="container hero__inner">
-    <a class="badge load-in" href="#products" style="--d:0"><span class="badge__dot"></span>3 apps coming soon to Google Play {icon("arrow", "ico ico--xs")}</a>
-    <h1 class="hero__title">
-      <span class="line load-in" style="--d:1">Software built</span>
-      <span class="line load-in" style="--d:2">to serve <span class="rotator" data-words='["businesses.","creators.","communities.","you."]'><span class="rotator__word">businesses.</span></span></span>
-    </h1>
-    <p class="hero__lead load-in" style="--d:3">KhadimSoft is a software and creative studio. We build AI systems, mobile apps and web platforms, and produce AI-powered ads and video, end to end, with one team.</p>
-    <div class="hero__cta load-in" style="--d:4">
-      <a class="btn btn--lg magnetic" href="/contact/">Start a project {icon("arrow", "ico ico--sm")}</a>
-      <a class="btn btn--ghost btn--lg" href="/services/">Explore services</a>
+  <div class="wrap hero__top">
+    <h1>Software built to serve.</h1>
+    <div class="hero__side">
+      <p class="hero__lead">KhadimSoft is a software and creative studio from Islamabad. We build AI systems, mobile apps and web platforms, and make AI-powered ads and video. One team, from the first idea to launch.</p>
+      <div class="hero__cta"><a class="btn" href="/contact/">Start a project {icon("arrow", "ico ico--sm")}</a><a class="go" href="/services/">See all services</a></div>
     </div>
-    <ul class="hero__tags load-in" style="--d:5">
-      {"".join(f'<li style="--c:{c["color"]}"><span></span>{e(c["name"])}</li>' for c in CATEGORIES)}
-    </ul>
   </div>
-  <a class="scroll-cue" href="#stats" aria-label="Scroll down"><span></span></a>
-</section>
-
-<section class="marquee" aria-label="Technologies we work with">
-  <div class="marquee__track"><ul>{marquee_items}</ul><ul aria-hidden="true">{marquee_items}</ul></div>
-</section>
-
-<section class="section section--tight" id="stats">
-  <div class="container">
-    <div class="stats reveal">
-      <div class="stat"><span class="stat__num" data-count="{len(SERVICES)}">{len(SERVICES)}</span><span class="stat__label">Services across AI, engineering and creative</span></div>
-      <div class="stat"><span class="stat__num" data-count="{len(CATEGORIES)}">{len(CATEGORIES)}</span><span class="stat__label">Practices under one roof</span></div>
-      <div class="stat"><span class="stat__num" data-count="{len(PRODUCTS)}">{len(PRODUCTS)}</span><span class="stat__label">In-house apps in development</span></div>
-      <div class="stat"><span class="stat__num">24/7</span><span class="stat__label">AI systems that never clock out</span></div>
+  <div class="hero__blade">{BIGMARK}</div>
+  <div class="wrap">
+    <div class="figures">
+      <div><b>{len(SERVICES)}</b><span>services</span></div>
+      <div><b>{len(CATEGORIES)}</b><span>practices under one roof</span></div>
+      <div><b>{len(PRODUCTS)}</b><span>apps of our own in development</span></div>
+      <div><b>{len(TEAM)}</b><span>people on the team</span></div>
     </div>
   </div>
 </section>
 
-<section class="section" id="services">
-  <div class="container">
-    {section_head("What we do", "Three practices. <span class='grad'>One team.</span>", "From the AI behind your operations to the app in your customer's pocket and the ad that brings them in.")}
-    <div class="practices">{practices}</div>
-    <div class="center reveal"><a class="btn btn--ghost" href="/services/">See all {len(SERVICES)} services {icon("arrow", "ico ico--sm")}</a></div>
-  </div>
-</section>
+<section class="band" id="services"><div class="wrap">
+  {sec_head("Three practices, one team", "From the AI behind your operations to the app in your customer's pocket and the ad that brings them in.")}
+  <div class="practices">{practices}</div>
+</div></section>
 
-<section class="section section--alt" id="products">
-  {orbs()}
-  <div class="container">
-    {section_head("Upcoming launches", "Our <span class='grad'>products</span>", "We don't just build for clients. These are our own apps, coming soon to Google Play.")}
-    <div class="products">{products}</div>
-  </div>
-</section>
+<section class="band band--ink" id="products"><div class="wrap">
+  {sec_head("Our own apps, coming to Google Play", "We don't only build for clients. These three are ours, in development now.")}
+  <div class="products">{"".join(product(p) for p in PRODUCTS)}</div>
+</div></section>
 
-<section class="section" id="process">
-  <div class="container">
-    {section_head("How we work", "From idea to launch, <span class='grad'>without the chaos.</span>", "A simple, transparent process with working software early and often.")}
-    {process_steps(HOME_PROCESS)}
-  </div>
-</section>
+<section class="band" id="process"><div class="wrap">
+  {sec_head("How a project runs", "A simple process with working software early and often, so you always know where things stand.")}
+  {route(HOME_PROCESS)}
+</div></section>
 
-<section class="section section--alt" id="why">
-  <div class="container">
-    {section_head("Why KhadimSoft", "Built on <span class='grad'>serving</span>, not selling.", "<em>Khadim</em> means “one who serves”. It's how we approach every project.")}
-    <div class="why">{why}</div>
-  </div>
-</section>
+<section class="band band--rule" id="why"><div class="wrap">
+  {sec_head("How we work with you", "<i>Khadim</i> means “one who serves” in Urdu and Arabic. That's the job.")}
+  {values_html()}
+</div></section>
 
-<section class="section" id="team">
-  <div class="container">
-    {section_head("The people", "Meet the <span class='grad'>team</span>", "A small team of engineers, designers and creators.")}
-    <div class="team">{team}</div>
-    <div class="center reveal"><a class="btn btn--ghost" href="/about/#team">More about us {icon("arrow", "ico ico--sm")}</a></div>
-  </div>
-</section>
+<section class="band band--rule" id="team"><div class="wrap">
+  {sec_head("The team", f'Engineers and builders from NUST and industry. <a class="go" href="/about/#team">Full bios {icon("arrow", "ico ico--sm")}</a>')}
+  <div class="team">{"".join(member(m) for m in TEAM)}</div>
+</div></section>
 
 {cta_band()}
 """
@@ -420,40 +366,33 @@ def build_home():
         "url": SITE, "logo": f"{SITE}/assets/icon-512.png", "email": EMAIL,
         "description": "Software and creative studio: AI systems, app and web development, AI ads and video editing.",
     })
-    return page(
-        "KhadimSoft | AI Systems, App & Web Development, AI Ads & Video",
-        "KhadimSoft builds AI systems, mobile apps and web platforms, and produces AI-powered ads and video. Home of Quran & Hadith Scroll, Geek Arena and MIC.",
-        "/", body, extra_head=f'<script type="application/ld+json">{ld}</script>\n',
-    )
+    return page("KhadimSoft | AI Systems, App & Web Development, AI Ads & Video",
+                "KhadimSoft builds AI systems, mobile apps and web platforms, and produces AI-powered ads and video. Home of Quran & Hadith Scroll, Geek Arena and MIC.",
+                "/", body, extra_head=f'<script type="application/ld+json">{ld}</script>\n')
+
+
+def phead(title, lead, crumbs=""):
+    return f"""<section class="phead"><div class="wrap phead__grid">
+  <div>{crumbs}<h1>{title}</h1></div>
+  <p class="phead__lead">{lead}</p>
+</div></section>"""
 
 
 def build_services_hub():
-    chips = f'<button class="filter is-active" type="button" data-filter="all">All <span>{len(SERVICES)}</span></button>'
+    tabs = f'<button class="tab is-active" type="button" data-filter="all">All<span>{len(SERVICES)}</span></button>'
     for c in CATEGORIES:
         n = sum(1 for s in SERVICES if s["category"] == c["id"])
-        chips += f'<button class="filter" type="button" data-filter="{c["id"]}" style="--c:{c["color"]}">{e(c["name"])} <span>{n}</span></button>'
-    cards = "".join(service_card(s, i % 3) for i, s in enumerate(SERVICES))
+        tabs += f'<button class="tab" type="button" data-filter="{c["id"]}">{e(c["name"])}<span>{n}</span></button>'
     body = f"""
-<section class="page-hero">
-  {orbs()}
-  <div class="container">
-    <p class="eyebrow load-in" style="--d:0">Services</p>
-    <h1 class="load-in" style="--d:1">Everything you need to <span class="grad">build, launch and grow.</span></h1>
-    <p class="page-hero__lead load-in" style="--d:2">{len(SERVICES)} services across three practices. Hire us for one piece, or the whole thing.</p>
-  </div>
-</section>
-<section class="section section--tight">
-  <div class="container">
-    <div class="filters reveal" role="group" aria-label="Filter services">{chips}</div>
-    <div class="svc-grid" id="svc-grid">{cards}</div>
-  </div>
-</section>
-<section class="section section--alt">
-  <div class="container narrow center-text">
-    {section_head("Not sure where to start?", "Tell us the problem. <span class='grad'>We'll find the fit.</span>", "Most projects mix a few services, such as an app with an AI feature and launch ads. Describe what you need and we'll suggest the right combination.", center=True)}
-    <div class="center reveal"><a class="btn btn--lg" href="/contact/">Talk to us {icon("arrow", "ico ico--sm")}</a></div>
-  </div>
-</section>
+{phead("Services", f"{len(SERVICES)} services across three practices. Hire us for one piece or for the whole thing.")}
+<section class="band" style="padding-top:40px"><div class="wrap">
+  <div class="tabs" role="group" aria-label="Filter services">{tabs}</div>
+  <div class="rows" id="svc-rows">{"".join(service_row(s) for s in SERVICES)}</div>
+</div></section>
+<section class="band band--rule"><div class="wrap">
+  {sec_head("Not sure where to start?", "Most projects combine a few services, such as an app with an AI feature and ads for launch. Describe what you need and we'll suggest the right mix.")}
+  <a class="btn" href="/contact/">Talk to us {icon("arrow", "ico ico--sm")}</a>
+</div></section>
 """
     return page("Services | KhadimSoft",
                 "AI agents, RAG, automation, mobile apps, websites, SaaS, backends, games, UI/UX, DevOps, AI video ads, video editing and branding.",
@@ -462,80 +401,47 @@ def build_services_hub():
 
 def build_service(s):
     c = CATS[s["category"]]
-    deliver = "".join(
-        f'<div class="deliver spot reveal" style="--d:{i % 2}"><span class="deliver__num">0{i + 1}</span><h3>{e(d["t"])}</h3><p>{e(d["d"])}</p></div>'
-        for i, d in enumerate(s["deliverables"])
-    )
-    uses = "".join(f'<li>{icon("check", "ico ico--sm")}<span>{e(u)}</span></li>' for u in s["use_cases"])
+    deliver = "".join(f'<div><h3>{e(d["t"])}</h3><p>{e(d["d"])}</p></div>' for d in s["deliverables"])
+    uses = "".join(f"<li>{e(u)}</li>" for u in s["use_cases"])
     stack = "".join(f"<li>{e(t)}</li>" for t in s["stack"])
-    faqs = "".join(
-        f'<details class="faq reveal"><summary>{e(f["q"])}<span class="faq__icon" aria-hidden="true"></span></summary><p>{e(f["a"])}</p></details>'
-        for f in s["faqs"]
-    )
-    related = "".join(service_card(BY_SLUG[r], i) for i, r in enumerate(s["related"]) if r in BY_SLUG)
+    faqs = "".join(f'<details class="faq"><summary>{e(f["q"])}</summary><p>{e(f["a"])}</p></details>' for f in s["faqs"])
+    related = "".join(service_row(BY_SLUG[r]) for r in s["related"] if r in BY_SLUG)
     body = f"""
-<section class="page-hero page-hero--service" style="--c:{c["color"]}">
-  {orbs()}
-  <div class="container svc-hero">
-    <div class="svc-hero__text">
-      <nav class="crumbs load-in" style="--d:0" aria-label="Breadcrumb"><a href="/services/">Services</a><span>/</span><a href="/services/#{c["id"]}">{e(c["name"])}</a></nav>
-      <p class="eyebrow load-in" style="--d:1">{e(s["title"])}</p>
-      <h1 class="load-in" style="--d:2">{e(s["headline"])}</h1>
-      <p class="page-hero__lead load-in" style="--d:3">{e(s["intro"])}</p>
-      <div class="hero__cta load-in" style="--d:4">
-        <a class="btn btn--lg magnetic" href="/contact/?service={s["slug"]}">Discuss your project {icon("arrow", "ico ico--sm")}</a>
-        <a class="btn btn--ghost btn--lg" href="/services/">All services</a>
-      </div>
-    </div>
-    <div class="svc-hero__art load-in" style="--d:2" aria-hidden="true">
-      <div class="emblem"><div class="emblem__ring"></div><div class="emblem__ring emblem__ring--2"></div><div class="emblem__ring emblem__ring--3"></div><span class="emblem__icon">{icon(s["icon"])}</span></div>
-    </div>
+<section class="shead"><div class="wrap shead__grid">
+  <div class="shead__text">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/services/">Services</a><span>/</span><a href="/services/#{c["id"]}">{e(c["name"])}</a></nav>
+    <h1>{e(s["title"])}</h1>
+    <p class="shead__headline">{e(s["headline"])}</p>
+    <p class="shead__intro">{e(s["intro"])}</p>
+    <div class="hero__cta"><a class="btn" href="/contact/?service={s["slug"]}">Discuss your project {icon("arrow", "ico ico--sm")}</a><a class="go" href="/services/">All services</a></div>
   </div>
-</section>
+  <div class="shead__block" aria-hidden="true">{icon(s["icon"])}</div>
+</div></section>
 
-<section class="section" style="--c:{c["color"]}">
-  <div class="container">
-    {section_head("What we deliver", "What's <span class='grad'>included</span>")}
-    <div class="deliverables">{deliver}</div>
-  </div>
-</section>
+<section class="band"><div class="wrap">
+  {sec_head("What's included")}
+  <div class="deliver">{deliver}</div>
+</div></section>
 
-<section class="section section--alt" style="--c:{c["color"]}">
-  <div class="container split">
-    <div class="reveal">
-      <p class="eyebrow">Where it fits</p>
-      <h2 class="h2">Use cases</h2>
-      <ul class="checklist">{uses}</ul>
-    </div>
-    <div class="reveal" style="--d:1">
-      <p class="eyebrow">Tools & technology</p>
-      <h2 class="h2">What we build with</h2>
-      <ul class="chips">{stack}</ul>
-      <p class="muted small">We pick tools to fit your project, your team and your budget. This list isn't fixed.</p>
-    </div>
-  </div>
-</section>
+<section class="band band--rule"><div class="wrap split">
+  <div><h2>Where it fits</h2><ul class="checks">{uses}</ul></div>
+  <div><h2>What we build with</h2><ul class="stack">{stack}</ul><p class="note">We choose tools to fit your project, team and budget, so this list isn't fixed.</p></div>
+</div></section>
 
-<section class="section" style="--c:{c["color"]}">
-  <div class="container">
-    {section_head("Process", "How we <span class='grad'>work</span>")}
-    {process_steps(c["process"])}
-  </div>
-</section>
+<section class="band band--rule"><div class="wrap">
+  {sec_head("How it runs")}
+  {route(c["process"])}
+</div></section>
 
-<section class="section section--alt">
-  <div class="container narrow">
-    {section_head("FAQ", "Questions, <span class='grad'>answered</span>")}
-    <div class="faqs">{faqs}</div>
-  </div>
-</section>
+<section class="band band--rule"><div class="wrap">
+  {sec_head("Questions")}
+  <div class="faqs">{faqs}</div>
+</div></section>
 
-<section class="section">
-  <div class="container">
-    {section_head("Related", "Often <span class='grad'>paired with</span>")}
-    <div class="svc-grid">{related}</div>
-  </div>
-</section>
+<section class="band band--rule"><div class="wrap">
+  {sec_head("Often paired with")}
+  <div class="rows">{related}</div>
+</div></section>
 
 {cta_band()}
 """
@@ -543,50 +449,31 @@ def build_service(s):
 
 
 def build_about():
-    team = "".join(member_card(m, full=True, delay=i) for i, m in enumerate(TEAM)) + join_card(len(TEAM))
-    why = "".join(
-        f'<div class="why__item reveal" style="--d:{i}"><span class="why__icon">{icon(ic)}</span><h3>{e(t)}</h3><p>{e(d)}</p></div>'
-        for i, (ic, t, d) in enumerate(WHY)
-    )
     body = f"""
-<section class="page-hero">
-  {orbs()}
-  <div class="container">
-    <p class="eyebrow load-in" style="--d:0">About KhadimSoft</p>
-    <h1 class="load-in" style="--d:1">Built to <span class="grad">serve.</span></h1>
-    <p class="page-hero__lead load-in" style="--d:2">We're a young software and creative studio building AI systems, apps, web platforms and content for clients, and launching products of our own.</p>
-  </div>
-</section>
+{phead("About KhadimSoft", "A young software and creative studio from Islamabad. We build AI systems, apps, web platforms and content for clients, and launch products of our own.")}
 
-<section class="section">
-  <div class="container split split--story">
-    <div class="meaning reveal">
-      <span class="meaning__word" lang="ur" dir="rtl">خادم</span>
-      <span class="meaning__roman">khādim</span>
-      <span class="meaning__def">noun: one who serves</span>
-    </div>
-    <div class="reveal" style="--d:1">
-      <p class="eyebrow">Our name</p>
-      <h2 class="h2">Why “Khadim”?</h2>
-      <p class="prose-p">In Urdu and Arabic, <em>khadim</em> means one who serves. It's a reminder of what software is for: it should serve the people who use it, not the other way round.</p>
-      <p class="prose-p">So we build things that save people time, make them money or simply make their day a little better. That goes for client projects and for our own products: a Quran &amp; Hadith reader for daily reflection, a head-to-head arena for geeks, and a strategy game about running a spy network.</p>
-    </div>
+<section class="band"><div class="wrap meaning">
+  <div class="meaning__card">
+    <span class="meaning__word" lang="ur" dir="rtl">خادم</span>
+    <span class="meaning__roman">khādim</span>
+    <span class="meaning__def">one who serves</span>
   </div>
-</section>
+  <div>
+    <h2>Why “Khadim”</h2>
+    <p>In Urdu and Arabic, <i>khadim</i> means one who serves. It's a reminder of what software is for: it should serve the people who use it, not the other way round.</p>
+    <p>So we build things that save people time, make them money or simply make their day a little better. That goes for client work and for our own products: a Quran &amp; Hadith reader for daily reflection, a head-to-head arena for geeks, and a strategy game about running a spy network.</p>
+  </div>
+</div></section>
 
-<section class="section section--alt">
-  <div class="container">
-    {section_head("What we believe", "How we <span class='grad'>work</span>")}
-    <div class="why">{why}</div>
-  </div>
-</section>
+<section class="band band--rule"><div class="wrap">
+  {sec_head("What we believe")}
+  {values_html()}
+</div></section>
 
-<section class="section" id="team">
-  <div class="container">
-    {section_head("The people", "Our <span class='grad'>team</span>", "Engineers, designers and creators who like shipping real things.")}
-    <div class="team team--full">{team}</div>
-  </div>
-</section>
+<section class="band band--rule" id="team"><div class="wrap">
+  {sec_head("The team", "Engineers and builders who like shipping real things.")}
+  <div class="team-full">{"".join(member(m, full=True) for m in TEAM)}{join_row()}</div>
+</div></section>
 
 {cta_band()}
 """
@@ -600,116 +487,74 @@ def build_contact():
         options += f'<optgroup label="{e(c["name"])}">{opts}</optgroup>'
     options += '<option value="other">Something else</option>'
     body = f"""
-<section class="page-hero page-hero--short">
-  {orbs()}
-  <div class="container">
-    <p class="eyebrow load-in" style="--d:0">Contact</p>
-    <h1 class="load-in" style="--d:1">Let's build <span class="grad">something good.</span></h1>
-    <p class="page-hero__lead load-in" style="--d:2">Tell us about your project, even if it's just an idea. We'll reply within a day or two.</p>
-  </div>
-</section>
-<section class="section section--tight">
-  <div class="container contact">
-    <form class="form spot reveal" id="contact-form" novalidate>
-      <div class="form__row">
-        <label class="field"><span>Your name</span><input name="name" type="text" autocomplete="name" required></label>
-        <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
-      </div>
-      <div class="form__row">
-        <label class="field"><span>Service</span><select name="service">{options}</select></label>
-        <label class="field"><span>Budget</span><select name="budget">
-          <option value="">Not sure yet</option><option>Under $1,000</option><option>$1,000 – $5,000</option><option>$5,000 – $15,000</option><option>$15,000+</option>
-        </select></label>
-      </div>
-      <label class="field"><span>Tell us about your project</span><textarea name="message" rows="6" required placeholder="What are you building, who is it for, and when do you need it?"></textarea></label>
-      <button class="btn btn--lg btn--block" type="submit">Send message {icon("arrow", "ico ico--sm")}</button>
-      <p class="form__note" role="status" aria-live="polite">Your email app opens with the message ready to send.</p>
-    </form>
-    <aside class="contact__side reveal" style="--d:1">
-      <div class="contact__card spot">
-        <span class="contact__icon">{icon("mail")}</span>
-        <h3>Email us directly</h3>
-        <a class="contact__mail" href="mailto:{EMAIL}">{EMAIL}</a>
-      </div>
-      <div class="contact__card spot">
-        <span class="contact__icon">{icon("clock")}</span>
-        <h3>What happens next</h3>
-        <ol class="mini-steps">
-          <li>We read your message and reply within 1–2 days.</li>
-          <li>A short call to understand your goals.</li>
-          <li>A clear proposal with scope, timeline and cost.</li>
-        </ol>
-      </div>
-      <div class="contact__card spot">
-        <span class="contact__icon">{icon("pin")}</span>
-        <h3>Where we are</h3>
-        <p class="muted">Based in Pakistan. Working with clients worldwide, remotely.</p>
-      </div>
-    </aside>
-  </div>
-</section>
+{phead("Start a project", "Tell us about it, even if it's only an idea. We reply within a day or two.")}
+<section class="band" style="padding-top:48px"><div class="wrap contact">
+  <form class="form" id="contact-form" novalidate>
+    <div class="form__row">
+      <label class="field"><span>Your name</span><input id="f-name" name="name" type="text" autocomplete="name" required></label>
+      <label class="field"><span>Email</span><input id="f-email" name="email" type="email" autocomplete="email" required></label>
+    </div>
+    <div class="form__row">
+      <label class="field"><span>Service</span><select id="f-service" name="service">{options}</select></label>
+      <label class="field"><span>Budget</span><select id="f-budget" name="budget">
+        <option value="">Not sure yet</option><option>Under $1,000</option><option>$1,000 – $5,000</option><option>$5,000 – $15,000</option><option>$15,000+</option>
+      </select></label>
+    </div>
+    <label class="field"><span>About the project</span><textarea id="f-message" name="message" rows="6" required placeholder="What are you building, who is it for, and when do you need it?"></textarea></label>
+    <div><button class="btn" type="submit">Send message {icon("arrow", "ico ico--sm")}</button></div>
+    <p class="form__note" role="status" aria-live="polite">This opens your email app with the message ready to send.</p>
+  </form>
+  <aside class="aside">
+    <section><h3>Email</h3><a href="mailto:{EMAIL}">{EMAIL}</a></section>
+    <section><h3>What happens next</h3><ol><li>We reply within 1–2 days.</li><li>A short call about your goals.</li><li>A proposal with scope, timeline and cost.</li></ol></section>
+    <section><h3>Where we are</h3><p class="muted">Islamabad, Pakistan. Working with clients worldwide, remotely.</p></section>
+  </aside>
+</div></section>
 """
     return page("Contact | KhadimSoft", "Start a project with KhadimSoft: AI systems, apps, websites, AI ads and video.", "/contact/", body, active="contact")
 
 
 def build_privacy():
     body = f"""
-<section class="page-hero page-hero--short">
-  {orbs()}
-  <div class="container">
-    <p class="eyebrow load-in" style="--d:0">Legal</p>
-    <h1 class="load-in" style="--d:1">Privacy Policy</h1>
-    <p class="page-hero__lead load-in" style="--d:2">Last updated: December 5, 2026</p>
-  </div>
-</section>
-<section class="section section--tight">
-  <div class="container prose">
-    <p>This policy explains how KhadimSoft ("we", "us") handles information on <a href="{SITE}">khadimsoft.tech</a> and in the apps we publish. Some apps may have their own section or page; where one exists, it adds to this policy.</p>
-    <h2>Information we collect</h2>
-    <ul>
-      <li><strong>Information you give us.</strong> If you email us or use the contact form (which opens your own email app), we receive your name, email address and whatever you include in your message.</li>
-      <li><strong>Website.</strong> This website doesn't use accounts, advertising trackers or analytics cookies. Our hosting provider may keep standard server logs (such as IP address, browser type and pages requested) for security and reliability.</li>
-      <li><strong>Apps.</strong> Each app collects only what it needs to work. Any personal or device data an app collects is listed in that app's Google Play "Data safety" section and in its own section of this policy.</li>
-    </ul>
-    <h2>How we use information</h2>
-    <ul>
-      <li>To reply to your messages and provide our services.</li>
-      <li>To run, secure and improve our website and apps.</li>
-      <li>To meet legal obligations.</li>
-    </ul>
-    <p>We do not sell your personal information.</p>
-    <h2>Third-party services</h2>
-    <p>Our website loads fonts from Google Fonts and is hosted on GitHub Pages. Our apps may use third-party services such as Google Play services, analytics or crash reporting. Those providers handle data under their own privacy policies.</p>
-    <h2>Data retention</h2>
-    <p>We keep information only as long as we need it for the purposes above, or as long as the law requires.</p>
-    <h2>Children</h2>
-    <p>Our services are not directed at children under 13, and we do not knowingly collect personal information from them.</p>
-    <h2>Your choices</h2>
-    <p>You can ask us to access, correct or delete personal information we hold about you by emailing <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
-    <h2>Changes</h2>
-    <p>We may update this policy from time to time. When we do, we'll change the "Last updated" date at the top of this page.</p>
-    <h2>Contact</h2>
-    <p>Questions? Email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
-  </div>
-</section>
+{phead("Privacy policy", "Last updated December 5, 2026.")}
+<section class="band" style="padding-top:48px"><div class="wrap prose">
+  <p>This policy explains how KhadimSoft ("we", "us") handles information on <a href="{SITE}">khadimsoft.tech</a> and in the apps we publish. Some apps may have their own section or page; where one exists, it adds to this policy.</p>
+  <h2>Information we collect</h2>
+  <ul>
+    <li><strong>Information you give us.</strong> If you email us or use the contact form (which opens your own email app), we receive your name, email address and whatever you include in your message.</li>
+    <li><strong>Website.</strong> This website doesn't use accounts, advertising trackers or analytics cookies. Our hosting provider may keep standard server logs (such as IP address, browser type and pages requested) for security and reliability.</li>
+    <li><strong>Apps.</strong> Each app collects only what it needs to work. Any personal or device data an app collects is listed in that app's Google Play "Data safety" section and in its own section of this policy.</li>
+  </ul>
+  <h2>How we use information</h2>
+  <ul><li>To reply to your messages and provide our services.</li><li>To run, secure and improve our website and apps.</li><li>To meet legal obligations.</li></ul>
+  <p>We do not sell your personal information.</p>
+  <h2>Third-party services</h2>
+  <p>Our website loads fonts from Google Fonts and is hosted on GitHub Pages. Our apps may use third-party services such as Google Play services, analytics or crash reporting. Those providers handle data under their own privacy policies.</p>
+  <h2>Data retention</h2>
+  <p>We keep information only as long as we need it for the purposes above, or as long as the law requires.</p>
+  <h2>Children</h2>
+  <p>Our services are not directed at children under 13, and we do not knowingly collect personal information from them.</p>
+  <h2>Your choices</h2>
+  <p>You can ask us to access, correct or delete personal information we hold about you by emailing <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+  <h2>Changes</h2>
+  <p>We may update this policy from time to time. When we do, we'll change the "Last updated" date at the top of this page.</p>
+  <h2>Contact</h2>
+  <p>Questions? Email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+</div></section>
 """
     return page("Privacy Policy | KhadimSoft", "Privacy policy for KhadimSoft's website and apps.", "/privacy.html", body)
 
 
 def build_404():
     body = f"""
-<section class="page-hero nf">
-  {orbs()}
-  <div class="container center-text">
-    <p class="nf__code load-in" style="--d:0">404</p>
-    <h1 class="load-in" style="--d:1">This page wandered off.</h1>
-    <p class="page-hero__lead load-in" style="--d:2">It doesn't exist, or it has moved.</p>
-    <div class="hero__cta hero__cta--center load-in" style="--d:3"><a class="btn btn--lg" href="/">Back home</a><a class="btn btn--ghost btn--lg" href="/services/">Browse services</a></div>
-  </div>
-</section>
+<section class="nf"><div class="wrap">
+  <b>404</b>
+  <h1>This page doesn't exist.</h1>
+  <p>It may have moved, or the link may be wrong.</p>
+  <div class="hero__cta"><a class="btn" href="/">Back home</a><a class="go" href="/services/">Browse services</a></div>
+</div></section>
 """
-    return page("Page not found | KhadimSoft", "This page doesn't exist.", "/404.html", body,
-                extra_head='<meta name="robots" content="noindex">\n')
+    return page("Page not found | KhadimSoft", "This page doesn't exist.", "/404.html", body, extra_head='<meta name="robots" content="noindex">\n')
 
 
 def write(rel, content):
@@ -730,16 +575,13 @@ def main():
     ]
     for s in SERVICES:
         out.append(write(f'services/{s["slug"]}/index.html', build_service(s)))
-
     today = datetime.date.today().isoformat()
     urls = ["/", "/services/", "/about/", "/contact/", "/privacy.html"] + [f'/services/{s["slug"]}/' for s in SERVICES]
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sitemap += "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)
     sitemap += "</urlset>\n"
     out.append(write("sitemap.xml", sitemap))
-    print(f"Built {len(out)} files:")
-    for o in out:
-        print("  " + o)
+    print(f"Built {len(out)} files")
 
 
 if __name__ == "__main__":

@@ -1,13 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
-  <defs>
-    <linearGradient id="g" x1="14" y1="6" x2="36" y2="34" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#5EEAD4"/><stop offset=".55" stop-color="#38BDF8"/><stop offset="1" stop-color="#818CF8"/>
-    </linearGradient>
-  </defs>
-  <rect width="40" height="40" rx="10" fill="#0B0E14"/>
-  <g transform="translate(20 20) scale(.8) translate(-20 -20)">
-    <rect x="6" y="6" width="6.5" height="28" rx="3.25" fill="#EDF0F5"/>
-    <path d="M32.5 7.5L18.5 20l14 12.5" fill="none" stroke="url(#g)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="31" cy="20" r="3.4" fill="url(#g)"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" rx="20" fill="#0d0d0d"/>
+  <path d="M30 17v42M64 17L40 38l24 21" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="square"/>
+  <path fill="#ff4a1c" transform="translate(9.2 51) scale(.1407)" d="M20 286L21 163L70 160L69 199C95 170 120 156 160 156C260 158 340 180 410 178C470 176 520 160 560 116C552 150 520 190 459 214C400 236 300 238 230 230C170 224 130 214 105 214C80 220 50 250 20 286Z"/>
 </svg>
