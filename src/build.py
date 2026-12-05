@@ -71,20 +71,22 @@ def icon(name, cls="ico"):
     return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>'
 
 
-WORD = ('<path d="M28 28v84M90 28L44 70l46 42"/><path d="M118 28v84M168 28v84M118 70h50"/>'
+WORD = ('<path d="M28 28v84M78 20L44 70l34 50"/><path d="M118 28v84M168 28v84M118 70h50"/>'
         '<path d="M200 112V28h53v84M200 72h53"/><path d="M288 28h32q18 0 18 18v48q0 18-18 18h-32z"/>'
-        '<path d="M372 28h46M395 28v84M372 112h46"/><path d="M452 112V28l31 46 31-46v84"/>')
+        '<path d="M372 28h46M395 28v84M372 112h46"/><path d="M452 112V28M504 112V28"/><path d="M452 28l26 42 26-42" stroke-linecap="butt"/>')
 BLADE = ("M20 286L21 163L70 160L69 199C95 170 120 156 160 156C260 158 340 180 410 178C470 176 520 160 560 116"
          "C552 150 520 190 459 214C400 236 300 238 230 230C170 224 130 214 105 214C80 220 50 250 20 286Z")
 
 
-def logo_mark():
-    return (f'<svg class="logo" viewBox="12 12 556 282" aria-hidden="true"><g class="logo__word">{WORD}</g>'
+def logo_mark(uid):
+    return (f'<svg class="logo" viewBox="12 12 556 282" aria-hidden="true">'
+            f'<clipPath id="cap-{uid}"><rect x="0" y="20" width="600" height="100"/></clipPath>'
+            f'<g class="logo__word" clip-path="url(#cap-{uid})">{WORD}</g>'
             f'<path class="logo__blade" d="{BLADE}"/></svg>')
 
 
-def brand():
-    return f'<a class="brand" href="/" aria-label="KhadimSoft home">{logo_mark()}</a>'
+def brand(uid):
+    return f'<a class="brand" href="/" aria-label="KhadimSoft home">{logo_mark(uid)}</a>'
 
 
 BIGMARK = f'<svg class="blade" viewBox="18 112 546 178" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="{BLADE}"/></svg>'
@@ -160,7 +162,7 @@ def header(active=""):
     return f"""<a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="wrap nav__inner">
-    {brand()}
+    {brand("nav")}
     <nav class="nav__menu" id="nav-menu" aria-label="Primary">
       <div class="has-mega">
         <a class="nav__link" href="/services/"{cur("services")}>Services {icon("chev")}</a>
@@ -185,7 +187,7 @@ def footer():
   <div class="wrap">
     <div class="footer__top">
       <div class="footer__about">
-        {brand()}
+        {brand("foot")}
         <p>A software and creative studio from Islamabad. AI systems, apps, web platforms, ads and video.</p>
         <a class="mail" href="mailto:{EMAIL}">{EMAIL}</a>
       </div>
