@@ -54,42 +54,46 @@
   <p class="phead__lead">17 services across three practices. Hire us for one piece or for the whole thing.</p>
 </div></section>
 <section class="band" style="padding-top:40px"><div class="wrap">
-  <div class="tabs" role="group" aria-label="Filter services"><button class="tab is-active" type="button" data-filter="all">All<span>17</span></button><button class="tab" type="button" data-filter="ai">AI &amp; Automation<span>5</span></button><button class="tab" type="button" data-filter="engineering">App &amp; Web Engineering<span>7</span></button><button class="tab" type="button" data-filter="creative">Creative &amp; Growth<span>5</span></button></div>
-  <div class="rows" id="svc-rows"><a class="row" href="/services/ai-agents/" data-cat="ai">
+  <div class="filterbar">
+    <div class="tabs" role="group" aria-label="Filter services"><button class="tab is-active" type="button" data-filter="all">All<span>17</span></button><button class="tab" type="button" data-filter="ai">AI &amp; Automation<span>5</span></button><button class="tab" type="button" data-filter="engineering">App &amp; Web Engineering<span>7</span></button><button class="tab" type="button" data-filter="creative">Creative &amp; Growth<span>5</span></button></div>
+    <label class="search"><span class="sr">Search services</span><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input id="svc-search" type="search" placeholder="Search services" autocomplete="off"></label>
+  </div>
+  <div class="rows" id="svc-rows"><a class="row" href="/services/ai-agents/" data-cat="ai" data-words="ai agents &amp; chatbots custom assistants and agents that answer questions, take actions and work around the clock. ai agents that actually get work done. claude openai ollama python fastapi vector databases mcp ai &amp; automation">
   <h3>AI Agents &amp; Chatbots</h3><span class="row__cat">AI &amp; Automation</span><p>Custom assistants and agents that answer questions, take actions and work around the clock.</p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-</a><a class="row" href="/services/rag-knowledge-systems/" data-cat="ai">
+</a><a class="row" href="/services/rag-knowledge-systems/" data-cat="ai" data-words="rag &amp; knowledge search search and get answers across your documents with retrieval-augmented generation. turn your documents into answers. python postgresql + pgvector embedding models llms fastapi docker ai &amp; automation">
   <h3>RAG &amp; Knowledge Search</h3><span class="row__cat">AI &amp; Automation</span><p>Search and get answers across your documents with retrieval-augmented generation.</p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-</a><a class="row" href="/services/workflow-automation/" data-cat="ai">
+</a><a class="row" href="/services/workflow-automation/" data-cat="ai" data-words="ai workflow automation automate repetitive processes end to end, from data entry to reporting. hand the busywork to machines. python rabbitmq kafka nats jetstream llms rest apis docker ai &amp; automation">
   <h3>AI Workflow Automation</h3><span class="row__cat">AI &amp; Automation</span><p>Automate repetitive processes end to end, from data entry to reporting.</p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-</a><a class="row" href="/services/ai-integration/" data-cat="ai">
+</a><a class="row" href="/services/ai-integration/" data-cat="ai" data-words="ai integration for products add llm features such as smart search, summaries and generation to your existing app. make your product smarter. claude api openai api openrouter ollama python node.js fastapi ai &amp; automation">
   <h3>AI Integration for Products</h3><span class="row__cat">AI &amp; Automation</span><p>Add LLM features such as smart search, summaries and generation to your existing app.</p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-</a><a class="row" href="/services/data-engineering/" data-cat="ai">
+</a><a class="row" href="/services/data-engineering/" data-cat="ai" data-words="data engineering &amp; analytics clean, structure and analyse your data so it can power decisions and ai. good ai starts with clean data. python pandas sql postgresql mongodb mysql docker ai &amp; automation">
   <h3>Data Engineering &amp; Analytics</h3><span class="row__cat">AI &amp; Automation</span><p>Clean, structure and analyse your data so it can power decisions and AI.</p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-</a><a class="row" href="/services/mobile-apps/" data-cat="engineering">
+</a><a class="row" href="/services/mobile-apps/" data-cat="engineering" data-words="mobile app development android and cross-platform apps, from first prototype to play store launch. apps people keep on their home screen. android kotlin flutter react native firebase rest apis google play console app &amp; web engineering">
   <h3>Mobile App Development</h3><span class="row__cat">App &amp; Web Engineering</span><p>Android and cross-platform apps, from first prototype to Play Store launch.</p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-</a><a class="row" href="/services/web-development/" data-cat="engineering">
+</a><a class="row" href="/services/web-development/" data-cat="engineering" data-words="website development fast, responsive websites and landing pages that look sharp and convert. websites that load fast and look sharp. html &amp; css javascript react node.js github pages cloudflare app &amp; web engineering">
   <h3>Website Development</h3><span class="row__cat">App &amp; Web Engineering</span><p>Fast, responsive websites and landing pages that look sharp and convert.</p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-</a><a class="row" href="/services/saas-web-apps/" data-cat="engineering">
+</a><a class="row" href="/services/saas-web-apps/" data-cat="engineering" data-words="web apps &amp; saas platforms full-stack web applications, dashboards and saas products. from idea to working platform. react node.js express fastapi asp.net core postgresql mongodb app &amp; web engineering">
   <h3>Web Apps &amp; SaaS Platforms</h3><span class="row__cat">App &amp; Web Engineering</span><p>Full-stack web applications, dashboards and SaaS products.</p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-</a><a class="row" href="/services/backend-apis/" data-cat="engineering">
+</a><a class="row" href="/services/backend-apis/" data-cat="engineering" data-words="backend &amp; api development robust apis, microservices and integrations that scale. the engine behind your product. python fastapi asp.net core node.js rabbitmq kafka postgresql docker app &amp; web engineering">
   <h3>Backend &amp; API Development</h3><span class="row__cat">App &amp; Web Engineering</span><p>Robust APIs, microservices and integrations that scale.</p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-</a><a class="row" href="/services/game-development/" data-cat="engineering">
+</a><a class="row" href="/services/game-development/" data-cat="engineering" data-words="game development strategy, multiplayer and casual games for mobile and desktop. games with depth, built to be played. c# .net c++ qt multiplayer backends google play console app &amp; web engineering">
   <h3>Game Development</h3><span class="row__cat">App &amp; Web Engineering</span><p>Strategy, multiplayer and casual games for mobile and desktop.</p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-</a><a class="row" href="/services/ui-ux-design/" data-cat="engineering">
+</a><a class="row" href="/services/ui-ux-design/" data-cat="engineering" data-words="ui/ux design user flows and interfaces that are clear, consistent and good-looking. design that makes products easy. figma prototyping design systems accessibility (wcag) usability testing app &amp; web engineering">
   <h3>UI/UX Design</h3><span class="row__cat">App &amp; Web Engineering</span><p>User flows and interfaces that are clear, consistent and good-looking.</p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-</a><a class="row" href="/services/cloud-devops/" data-cat="engineering">
+</a><a class="row" href="/services/cloud-devops/" data-cat="engineering" data-words="cloud, devops &amp; deployment containers, ci/cd, hosting and monitoring for reliable releases. ship often. sleep well. docker linux github actions nginx cloudflare postgresql app &amp; web engineering">
   <h3>Cloud, DevOps &amp; Deployment</h3><span class="row__cat">App &amp; Web Engineering</span><p>Containers, CI/CD, hosting and monitoring for reliable releases.</p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-</a><a class="row" href="/services/ai-video-ads/" data-cat="creative">
+</a><a class="row" href="/services/ai-video-ads/" data-cat="creative" data-words="ai video ads scroll-stopping ad creatives, produced faster with ai. ads that stop the scroll. ai voice ai image &amp; video generation premiere pro after effects capcut creative &amp; growth">
   <h3>AI Video Ads</h3><span class="row__cat">Creative &amp; Growth</span><p>Scroll-stopping ad creatives, produced faster with AI.</p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-</a><a class="row" href="/services/video-editing/" data-cat="creative">
+</a><a class="row" href="/services/video-editing/" data-cat="creative" data-words="video editing &amp; post-production professional editing, colour, sound and captions for any platform. raw footage in, polished story out. premiere pro davinci resolve after effects capcut ai transcription creative &amp; growth">
   <h3>Video Editing &amp; Post-Production</h3><span class="row__cat">Creative &amp; Growth</span><p>Professional editing, colour, sound and captions for any platform.</p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-</a><a class="row" href="/services/ai-video-automation/" data-cat="creative">
+</a><a class="row" href="/services/ai-video-automation/" data-cat="creative" data-words="ai video automation automated pipelines that script, assemble and prepare videos at scale. video content on autopilot. claude api python ffmpeg ai voice batch rendering rest apis creative &amp; growth">
   <h3>AI Video Automation</h3><span class="row__cat">Creative &amp; Growth</span><p>Automated pipelines that script, assemble and prepare videos at scale.</p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-</a><a class="row" href="/services/social-content/" data-cat="creative">
+</a><a class="row" href="/services/social-content/" data-cat="creative" data-words="social media content short-form videos, carousels and posts built for each platform. show up everywhere, consistently. capcut premiere pro canva figma ai copywriting creative &amp; growth">
   <h3>Social Media Content</h3><span class="row__cat">Creative &amp; Growth</span><p>Short-form videos, carousels and posts built for each platform.</p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-</a><a class="row" href="/services/motion-graphics-branding/" data-cat="creative">
+</a><a class="row" href="/services/motion-graphics-branding/" data-cat="creative" data-words="motion graphics &amp; branding logos, brand identities and animated graphics that make you memorable. a brand people remember. after effects illustrator figma lottie css &amp; svg animation creative &amp; growth">
   <h3>Motion Graphics &amp; Branding</h3><span class="row__cat">Creative &amp; Growth</span><p>Logos, brand identities and animated graphics that make you memorable.</p><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
 </a></div>
+  <p class="empty" id="svc-empty" hidden>Nothing matches that. <a href="/contact/">Describe it to us</a> and we'll tell you if we can help.</p>
 </div></section>
 <section class="band band--rule"><div class="wrap">
   <div class="head"><h2>Not sure where to start?</h2><p>Most projects combine a few services, such as an app with an AI feature and ads for launch. Describe what you need and we'll suggest the right mix.</p></div>

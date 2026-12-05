@@ -7,10 +7,22 @@
       "tagline": "Put AI to work inside your business.",
       "description": "Agents, knowledge systems and automations that save hours every week, built on the models and tools that fit your problem.",
       "process": [
-        { "t": "Discover", "d": "We map the workflow, the data and the metric that defines success." },
-        { "t": "Prototype", "d": "A working proof on your real data, in days rather than months." },
-        { "t": "Build & harden", "d": "Evaluations, guardrails, integrations and monitoring for production." },
-        { "t": "Deploy & improve", "d": "We ship to your team, measure results and keep improving." }
+        {
+          "t": "Discover",
+          "d": "We map the workflow, the data and the metric that defines success."
+        },
+        {
+          "t": "Prototype",
+          "d": "A working proof on your real data, in days rather than months."
+        },
+        {
+          "t": "Build & harden",
+          "d": "Evaluations, guardrails, integrations and monitoring for production."
+        },
+        {
+          "t": "Deploy & improve",
+          "d": "We ship to your team, measure results and keep improving."
+        }
       ]
     },
     {
@@ -20,10 +32,22 @@
       "tagline": "Products that are fast, solid and ready to scale.",
       "description": "Mobile apps, websites, platforms and backends, engineered with clean code and shipped with care.",
       "process": [
-        { "t": "Scope", "d": "Requirements, user flows and a clear, honest estimate." },
-        { "t": "Design", "d": "UX flows and UI agreed before production code is written." },
-        { "t": "Build", "d": "Short iterations with a working demo every week." },
-        { "t": "Launch & support", "d": "Store release, deployment, monitoring and ongoing updates." }
+        {
+          "t": "Scope",
+          "d": "Requirements, user flows and a clear, honest estimate."
+        },
+        {
+          "t": "Design",
+          "d": "UX flows and UI agreed before production code is written."
+        },
+        {
+          "t": "Build",
+          "d": "Short iterations with a working demo every week."
+        },
+        {
+          "t": "Launch & support",
+          "d": "Store release, deployment, monitoring and ongoing updates."
+        }
       ]
     },
     {
@@ -33,10 +57,22 @@
       "tagline": "Content that stops the scroll.",
       "description": "AI-powered ad creatives, edits and content pipelines that help brands publish more and test faster, with a sharp look.",
       "process": [
-        { "t": "Brief", "d": "Goals, audience, platforms and references, all in one place." },
-        { "t": "Concept & script", "d": "Hooks, scripts and storyboards for your approval." },
-        { "t": "Produce", "d": "AI-assisted production, finished and polished by editors." },
-        { "t": "Deliver & iterate", "d": "Platform-ready exports, then new variations based on results." }
+        {
+          "t": "Brief",
+          "d": "Goals, audience, platforms and references, all in one place."
+        },
+        {
+          "t": "Concept & script",
+          "d": "Hooks, scripts and storyboards for your approval."
+        },
+        {
+          "t": "Produce",
+          "d": "AI-assisted production, finished and polished by editors."
+        },
+        {
+          "t": "Deliver & iterate",
+          "d": "Platform-ready exports, then new variations based on results."
+        }
       ]
     }
   ],
@@ -50,19 +86,57 @@
       "headline": "AI agents that actually get work done.",
       "intro": "We build assistants and agents that understand your business: support bots that answer from your own documentation, internal copilots that draft and summarise, and agents that take real actions through your tools and APIs. Each one ships with guardrails, evaluations and a hand-off to a person for the cases it shouldn't handle alone.",
       "deliverables": [
-        { "t": "Customer support assistants", "d": "Chat on your website or messaging channels that answers from your knowledge base and escalates to a person when needed." },
-        { "t": "Internal copilots", "d": "Assistants that draft emails, summarise documents and answer staff questions from internal data." },
-        { "t": "Tool-using agents", "d": "Agents that call your APIs, look up records, create tickets and complete multi-step tasks." },
-        { "t": "Guardrails & evaluation", "d": "Test sets, accuracy checks and safety rules, so you know how the agent behaves before it goes live." }
+        {
+          "t": "Customer support assistants",
+          "d": "Chat on your website or messaging channels that answers from your knowledge base and escalates to a person when needed."
+        },
+        {
+          "t": "Internal copilots",
+          "d": "Assistants that draft emails, summarise documents and answer staff questions from internal data."
+        },
+        {
+          "t": "Tool-using agents",
+          "d": "Agents that call your APIs, look up records, create tickets and complete multi-step tasks."
+        },
+        {
+          "t": "Guardrails & evaluation",
+          "d": "Test sets, accuracy checks and safety rules, so you know how the agent behaves before it goes live."
+        }
       ],
-      "stack": ["Claude", "OpenAI", "Ollama", "Python", "FastAPI", "Vector databases", "MCP"],
-      "use_cases": ["Answering customer questions 24/7 from your FAQs and policies", "Qualifying leads and booking meetings", "Helping staff find answers in internal documents", "Automating repetitive back-office requests"],
+      "stack": [
+        "Claude",
+        "OpenAI",
+        "Ollama",
+        "Python",
+        "FastAPI",
+        "Vector databases",
+        "MCP"
+      ],
+      "use_cases": [
+        "Answering customer questions 24/7 from your FAQs and policies",
+        "Qualifying leads and booking meetings",
+        "Helping staff find answers in internal documents",
+        "Automating repetitive back-office requests"
+      ],
       "faqs": [
-        { "q": "Which AI model do you use?", "a": "Whichever fits the job. We work with hosted models such as Claude and GPT, and with open models running on your own servers through Ollama when data must stay in-house." },
-        { "q": "Will the bot make things up?", "a": "We ground answers in your own data, test them against real questions, and configure the agent to say it doesn't know or hand off to a person rather than guess." },
-        { "q": "Can it run on our website or in our app?", "a": "Yes. Agents can run in a website widget, inside your app, or on any messaging channel that offers an API." }
+        {
+          "q": "Which AI model do you use?",
+          "a": "Whichever fits the job. We work with hosted models such as Claude and GPT, and with open models running on your own servers through Ollama when data must stay in-house."
+        },
+        {
+          "q": "Will the bot make things up?",
+          "a": "We ground answers in your own data, test them against real questions, and configure the agent to say it doesn't know or hand off to a person rather than guess."
+        },
+        {
+          "q": "Can it run on our website or in our app?",
+          "a": "Yes. Agents can run in a website widget, inside your app, or on any messaging channel that offers an API."
+        }
       ],
-      "related": ["rag-knowledge-systems", "workflow-automation", "ai-integration"]
+      "related": [
+        "rag-knowledge-systems",
+        "workflow-automation",
+        "ai-integration"
+      ]
     },
     {
       "slug": "rag-knowledge-systems",
@@ -73,18 +147,52 @@
       "headline": "Turn your documents into answers.",
       "intro": "Retrieval-augmented generation (RAG) lets an AI answer from your own documents (policies, manuals, contracts and research), with citations back to the source. We design the ingestion, chunking, embeddings and retrieval so answers are accurate, current and traceable.",
       "deliverables": [
-        { "t": "Document ingestion", "d": "Pipelines that clean and index PDFs, web pages, spreadsheets and databases, and keep them up to date." },
-        { "t": "Semantic search", "d": "Search by meaning, not just keywords, across thousands of documents." },
-        { "t": "Cited answers", "d": "Every answer links back to the exact passage it came from, so people can verify it." },
-        { "t": "Access control", "d": "People only retrieve what they are allowed to see." }
+        {
+          "t": "Document ingestion",
+          "d": "Pipelines that clean and index PDFs, web pages, spreadsheets and databases, and keep them up to date."
+        },
+        {
+          "t": "Semantic search",
+          "d": "Search by meaning, not just keywords, across thousands of documents."
+        },
+        {
+          "t": "Cited answers",
+          "d": "Every answer links back to the exact passage it came from, so people can verify it."
+        },
+        {
+          "t": "Access control",
+          "d": "People only retrieve what they are allowed to see."
+        }
       ],
-      "stack": ["Python", "PostgreSQL + pgvector", "Embedding models", "LLMs", "FastAPI", "Docker"],
-      "use_cases": ["Company knowledge bases and internal wikis", "Legal, policy and compliance lookups", "Research and patent search", "Product documentation assistants"],
+      "stack": [
+        "Python",
+        "PostgreSQL + pgvector",
+        "Embedding models",
+        "LLMs",
+        "FastAPI",
+        "Docker"
+      ],
+      "use_cases": [
+        "Company knowledge bases and internal wikis",
+        "Legal, policy and compliance lookups",
+        "Research and patent search",
+        "Product documentation assistants"
+      ],
       "faqs": [
-        { "q": "Is our data used to train the AI?", "a": "No. Your documents stay in your own retrieval index and are sent to the model only as context for each question. We can also run everything on your own infrastructure." },
-        { "q": "How many documents can it handle?", "a": "Anything from a few dozen documents to millions. We choose the storage and indexing approach based on your volume." }
+        {
+          "q": "Is our data used to train the AI?",
+          "a": "No. Your documents stay in your own retrieval index and are sent to the model only as context for each question. We can also run everything on your own infrastructure."
+        },
+        {
+          "q": "How many documents can it handle?",
+          "a": "Anything from a few dozen documents to millions. We choose the storage and indexing approach based on your volume."
+        }
       ],
-      "related": ["ai-agents", "data-engineering", "backend-apis"]
+      "related": [
+        "ai-agents",
+        "data-engineering",
+        "backend-apis"
+      ]
     },
     {
       "slug": "workflow-automation",
@@ -95,18 +203,53 @@
       "headline": "Hand the busywork to machines.",
       "intro": "We find the repetitive steps in your operations (reading emails and forms, extracting data, scoring, routing and reporting) and replace them with reliable automated pipelines. AI handles the unstructured parts. Solid engineering with queues, retries and logging handles the rest.",
       "deliverables": [
-        { "t": "Process mapping", "d": "We walk through the workflow with your team and pick the steps worth automating first." },
-        { "t": "Document & data extraction", "d": "AI pulls structured data out of CVs, invoices, emails and forms." },
-        { "t": "Scoring & routing", "d": "Rule-based and AI scoring to triage, prioritise and assign work." },
-        { "t": "Scalable pipelines", "d": "Asynchronous, queue-based processing that handles volume without breaking." }
+        {
+          "t": "Process mapping",
+          "d": "We walk through the workflow with your team and pick the steps worth automating first."
+        },
+        {
+          "t": "Document & data extraction",
+          "d": "AI pulls structured data out of CVs, invoices, emails and forms."
+        },
+        {
+          "t": "Scoring & routing",
+          "d": "Rule-based and AI scoring to triage, prioritise and assign work."
+        },
+        {
+          "t": "Scalable pipelines",
+          "d": "Asynchronous, queue-based processing that handles volume without breaking."
+        }
       ],
-      "stack": ["Python", "RabbitMQ", "Kafka", "NATS JetStream", "LLMs", "REST APIs", "Docker"],
-      "use_cases": ["CV screening and candidate scoring", "Invoice and document processing", "Lead enrichment and CRM updates", "Automated reports and alerts"],
+      "stack": [
+        "Python",
+        "RabbitMQ",
+        "Kafka",
+        "NATS JetStream",
+        "LLMs",
+        "REST APIs",
+        "Docker"
+      ],
+      "use_cases": [
+        "CV screening and candidate scoring",
+        "Invoice and document processing",
+        "Lead enrichment and CRM updates",
+        "Automated reports and alerts"
+      ],
       "faqs": [
-        { "q": "Do we need to replace our current tools?", "a": "Usually not. We connect to what you already use through APIs, webhooks or exports." },
-        { "q": "What happens when the AI is unsure?", "a": "Low-confidence items are flagged for a person to review, so the automation never quietly gets things wrong." }
+        {
+          "q": "Do we need to replace our current tools?",
+          "a": "Usually not. We connect to what you already use through APIs, webhooks or exports."
+        },
+        {
+          "q": "What happens when the AI is unsure?",
+          "a": "Low-confidence items are flagged for a person to review, so the automation never quietly gets things wrong."
+        }
       ],
-      "related": ["ai-agents", "data-engineering", "backend-apis"]
+      "related": [
+        "ai-agents",
+        "data-engineering",
+        "backend-apis"
+      ]
     },
     {
       "slug": "ai-integration",
@@ -117,18 +260,53 @@
       "headline": "Make your product smarter.",
       "intro": "Already have an app or platform? We add AI features your users will actually use: smart search, summaries, recommendations, content generation and assistants, built into your existing interface and backend with cost and latency kept under control.",
       "deliverables": [
-        { "t": "Feature discovery", "d": "We find where AI adds real value in your product, and where it doesn't." },
-        { "t": "LLM APIs & prompts", "d": "Robust model integration with prompt design, structured outputs and fallbacks." },
-        { "t": "Self-hosted models", "d": "Open-source models on your own servers when privacy or cost demands it." },
-        { "t": "Cost & quality monitoring", "d": "Tracking of usage, latency, spend and answer quality in production." }
+        {
+          "t": "Feature discovery",
+          "d": "We find where AI adds real value in your product, and where it doesn't."
+        },
+        {
+          "t": "LLM APIs & prompts",
+          "d": "Robust model integration with prompt design, structured outputs and fallbacks."
+        },
+        {
+          "t": "Self-hosted models",
+          "d": "Open-source models on your own servers when privacy or cost demands it."
+        },
+        {
+          "t": "Cost & quality monitoring",
+          "d": "Tracking of usage, latency, spend and answer quality in production."
+        }
       ],
-      "stack": ["Claude API", "OpenAI API", "OpenRouter", "Ollama", "Python", "Node.js", "FastAPI"],
-      "use_cases": ["Summaries and smart replies in SaaS products", "AI-powered search and recommendations", "Content and description generation", "Natural-language interfaces to your data"],
+      "stack": [
+        "Claude API",
+        "OpenAI API",
+        "OpenRouter",
+        "Ollama",
+        "Python",
+        "Node.js",
+        "FastAPI"
+      ],
+      "use_cases": [
+        "Summaries and smart replies in SaaS products",
+        "AI-powered search and recommendations",
+        "Content and description generation",
+        "Natural-language interfaces to your data"
+      ],
       "faqs": [
-        { "q": "How much will the AI cost to run?", "a": "We estimate per-request costs up front, then design with caching, smaller models and limits so running costs stay predictable." },
-        { "q": "Can you work with our existing developers?", "a": "Yes. We can build the feature end to end, or work alongside your team through pull requests." }
+        {
+          "q": "How much will the AI cost to run?",
+          "a": "We estimate per-request costs up front, then design with caching, smaller models and limits so running costs stay predictable."
+        },
+        {
+          "q": "Can you work with our existing developers?",
+          "a": "Yes. We can build the feature end to end, or work alongside your team through pull requests."
+        }
       ],
-      "related": ["ai-agents", "saas-web-apps", "backend-apis"]
+      "related": [
+        "ai-agents",
+        "saas-web-apps",
+        "backend-apis"
+      ]
     },
     {
       "slug": "data-engineering",
@@ -139,18 +317,53 @@
       "headline": "Good AI starts with clean data.",
       "intro": "Messy exports, inconsistent spreadsheets and scattered databases hold businesses back. We build pipelines that collect, clean and structure your data, plus dashboards and analyses that turn it into decisions. Along the way, the data becomes ready for AI.",
       "deliverables": [
-        { "t": "Cleaning & preprocessing", "d": "We normalise fields, fix encodings, remove duplicates and validate records." },
-        { "t": "ETL pipelines", "d": "Scheduled pipelines that move data between sources, databases and warehouses." },
-        { "t": "Analysis & dashboards", "d": "Exploratory analysis and clear dashboards for the numbers that matter." },
-        { "t": "AI-ready datasets", "d": "Structured, labelled data for search, RAG and machine-learning projects." }
+        {
+          "t": "Cleaning & preprocessing",
+          "d": "We normalise fields, fix encodings, remove duplicates and validate records."
+        },
+        {
+          "t": "ETL pipelines",
+          "d": "Scheduled pipelines that move data between sources, databases and warehouses."
+        },
+        {
+          "t": "Analysis & dashboards",
+          "d": "Exploratory analysis and clear dashboards for the numbers that matter."
+        },
+        {
+          "t": "AI-ready datasets",
+          "d": "Structured, labelled data for search, RAG and machine-learning projects."
+        }
       ],
-      "stack": ["Python", "Pandas", "SQL", "PostgreSQL", "MongoDB", "MySQL", "Docker"],
-      "use_cases": ["Consolidating data from several systems", "Cleaning legacy exports before a migration", "Sales and operations dashboards", "Preparing data for AI projects"],
+      "stack": [
+        "Python",
+        "Pandas",
+        "SQL",
+        "PostgreSQL",
+        "MongoDB",
+        "MySQL",
+        "Docker"
+      ],
+      "use_cases": [
+        "Consolidating data from several systems",
+        "Cleaning legacy exports before a migration",
+        "Sales and operations dashboards",
+        "Preparing data for AI projects"
+      ],
       "faqs": [
-        { "q": "Our data is a mess. Is that a problem?", "a": "That's normal, and it's exactly where we start. We profile the data first and tell you what's usable." },
-        { "q": "Do you need access to our production database?", "a": "Read-only access or exports are usually enough. We agree on scope and access before we start." }
+        {
+          "q": "Our data is a mess. Is that a problem?",
+          "a": "That's normal, and it's exactly where we start. We profile the data first and tell you what's usable."
+        },
+        {
+          "q": "Do you need access to our production database?",
+          "a": "Read-only access or exports are usually enough. We agree on scope and access before we start."
+        }
       ],
-      "related": ["rag-knowledge-systems", "workflow-automation", "backend-apis"]
+      "related": [
+        "rag-knowledge-systems",
+        "workflow-automation",
+        "backend-apis"
+      ]
     },
     {
       "slug": "mobile-apps",
@@ -161,18 +374,53 @@
       "headline": "Apps people keep on their home screen.",
       "intro": "We design and build mobile apps for Android and cross-platform targets, from MVPs that test an idea to polished products ready for the Play Store. We also handle store listings, privacy policies and release management, because we ship our own apps there too.",
       "deliverables": [
-        { "t": "Android & cross-platform", "d": "Android-first or cross-platform builds, chosen to fit your audience and budget." },
-        { "t": "App UI/UX", "d": "Clean, intuitive interfaces designed for small screens and one-handed use." },
-        { "t": "Backend & sync", "d": "Accounts, cloud sync, notifications and the APIs that keep your app running." },
-        { "t": "Play Store launch", "d": "Store listing, screenshots, data-safety forms, testing tracks and release." }
+        {
+          "t": "Android & cross-platform",
+          "d": "Android-first or cross-platform builds, chosen to fit your audience and budget."
+        },
+        {
+          "t": "App UI/UX",
+          "d": "Clean, intuitive interfaces designed for small screens and one-handed use."
+        },
+        {
+          "t": "Backend & sync",
+          "d": "Accounts, cloud sync, notifications and the APIs that keep your app running."
+        },
+        {
+          "t": "Play Store launch",
+          "d": "Store listing, screenshots, data-safety forms, testing tracks and release."
+        }
       ],
-      "stack": ["Android", "Kotlin", "Flutter", "React Native", "Firebase", "REST APIs", "Google Play Console"],
-      "use_cases": ["MVPs that validate a startup idea", "Companion apps for existing businesses", "Community, education and faith apps", "Games and interactive experiences"],
+      "stack": [
+        "Android",
+        "Kotlin",
+        "Flutter",
+        "React Native",
+        "Firebase",
+        "REST APIs",
+        "Google Play Console"
+      ],
+      "use_cases": [
+        "MVPs that validate a startup idea",
+        "Companion apps for existing businesses",
+        "Community, education and faith apps",
+        "Games and interactive experiences"
+      ],
       "faqs": [
-        { "q": "Do you build for iOS?", "a": "We're Android-first. Cross-platform frameworks let us ship to iOS from the same codebase when you need it." },
-        { "q": "Will you publish the app for us?", "a": "Yes. We can publish under your developer account, or guide you through setting one up." }
+        {
+          "q": "Do you build for iOS?",
+          "a": "We're Android-first. Cross-platform frameworks let us ship to iOS from the same codebase when you need it."
+        },
+        {
+          "q": "Will you publish the app for us?",
+          "a": "Yes. We can publish under your developer account, or guide you through setting one up."
+        }
       ],
-      "related": ["ui-ux-design", "backend-apis", "game-development"]
+      "related": [
+        "ui-ux-design",
+        "backend-apis",
+        "game-development"
+      ]
     },
     {
       "slug": "web-development",
@@ -183,18 +431,52 @@
       "headline": "Websites that load fast and look sharp.",
       "intro": "From company sites to landing pages and portfolios, we build websites that are fast, responsive, accessible and easy to find on Google. The design matches your brand instead of a template everyone else is using.",
       "deliverables": [
-        { "t": "Company websites", "d": "Multi-page sites that explain who you are and what you do." },
-        { "t": "Landing pages", "d": "Focused pages built for one goal: sign-ups, sales or bookings." },
-        { "t": "SEO & performance", "d": "Clean markup, metadata, sitemaps and fast load times out of the box." },
-        { "t": "Domains & hosting", "d": "We set up your domain, DNS, email forwarding, SSL and hosting." }
+        {
+          "t": "Company websites",
+          "d": "Multi-page sites that explain who you are and what you do."
+        },
+        {
+          "t": "Landing pages",
+          "d": "Focused pages built for one goal: sign-ups, sales or bookings."
+        },
+        {
+          "t": "SEO & performance",
+          "d": "Clean markup, metadata, sitemaps and fast load times out of the box."
+        },
+        {
+          "t": "Domains & hosting",
+          "d": "We set up your domain, DNS, email forwarding, SSL and hosting."
+        }
       ],
-      "stack": ["HTML & CSS", "JavaScript", "React", "Node.js", "GitHub Pages", "Cloudflare"],
-      "use_cases": ["Company and startup websites", "Product launch pages", "Personal portfolios", "Event and campaign microsites"],
+      "stack": [
+        "HTML & CSS",
+        "JavaScript",
+        "React",
+        "Node.js",
+        "GitHub Pages",
+        "Cloudflare"
+      ],
+      "use_cases": [
+        "Company and startup websites",
+        "Product launch pages",
+        "Personal portfolios",
+        "Event and campaign microsites"
+      ],
       "faqs": [
-        { "q": "Can we edit the site ourselves?", "a": "Yes. We can set up a simple way for you to edit content, or handle updates for you." },
-        { "q": "How long does a website take?", "a": "A focused landing page can be ready in days. A full company site usually takes a few weeks, depending on content." }
+        {
+          "q": "Can we edit the site ourselves?",
+          "a": "Yes. We can set up a simple way for you to edit content, or handle updates for you."
+        },
+        {
+          "q": "How long does a website take?",
+          "a": "A focused landing page can be ready in days. A full company site usually takes a few weeks, depending on content."
+        }
       ],
-      "related": ["ui-ux-design", "saas-web-apps", "motion-graphics-branding"]
+      "related": [
+        "ui-ux-design",
+        "saas-web-apps",
+        "motion-graphics-branding"
+      ]
     },
     {
       "slug": "saas-web-apps",
@@ -205,18 +487,53 @@
       "headline": "From idea to working platform.",
       "intro": "We build full-stack web applications: SaaS products, customer portals, admin dashboards and booking systems. Authentication, payments, roles, notifications and the database design underneath get the same care as the interface.",
       "deliverables": [
-        { "t": "Full-stack development", "d": "Front end, back end and database designed together." },
-        { "t": "Auth & security", "d": "Secure login, roles and permissions, and two-factor authentication." },
-        { "t": "Dashboards & admin panels", "d": "Tools for your team to manage users, content and data." },
-        { "t": "Integrations", "d": "Payments, email, calendars, maps and third-party APIs." }
+        {
+          "t": "Full-stack development",
+          "d": "Front end, back end and database designed together."
+        },
+        {
+          "t": "Auth & security",
+          "d": "Secure login, roles and permissions, and two-factor authentication."
+        },
+        {
+          "t": "Dashboards & admin panels",
+          "d": "Tools for your team to manage users, content and data."
+        },
+        {
+          "t": "Integrations",
+          "d": "Payments, email, calendars, maps and third-party APIs."
+        }
       ],
-      "stack": ["React", "Node.js", "Express", "FastAPI", "ASP.NET Core", "PostgreSQL", "MongoDB"],
-      "use_cases": ["SaaS MVPs", "Booking and scheduling platforms", "Customer and partner portals", "Internal tools that replace spreadsheets"],
+      "stack": [
+        "React",
+        "Node.js",
+        "Express",
+        "FastAPI",
+        "ASP.NET Core",
+        "PostgreSQL",
+        "MongoDB"
+      ],
+      "use_cases": [
+        "SaaS MVPs",
+        "Booking and scheduling platforms",
+        "Customer and partner portals",
+        "Internal tools that replace spreadsheets"
+      ],
       "faqs": [
-        { "q": "Do we own the code?", "a": "Yes. You own the code and the repository, and we hand over documentation with it." },
-        { "q": "Can you take over an existing project?", "a": "Yes. We start with a code review and tell you honestly what to keep, fix or rebuild." }
+        {
+          "q": "Do we own the code?",
+          "a": "Yes. You own the code and the repository, and we hand over documentation with it."
+        },
+        {
+          "q": "Can you take over an existing project?",
+          "a": "Yes. We start with a code review and tell you honestly what to keep, fix or rebuild."
+        }
       ],
-      "related": ["backend-apis", "ui-ux-design", "cloud-devops"]
+      "related": [
+        "backend-apis",
+        "ui-ux-design",
+        "cloud-devops"
+      ]
     },
     {
       "slug": "backend-apis",
@@ -227,18 +544,54 @@
       "headline": "The engine behind your product.",
       "intro": "An app is only as good as the backend behind it. We design and build REST APIs, microservices and integrations that are fast, documented and dependable, using message queues and asynchronous processing where volume and reliability matter.",
       "deliverables": [
-        { "t": "REST API design", "d": "Clean, versioned, documented APIs your front ends and partners can rely on." },
-        { "t": "Microservices & queues", "d": "Asynchronous architectures on RabbitMQ, Kafka or NATS for heavy workloads." },
-        { "t": "Third-party integrations", "d": "Connections to payment providers, CRMs, AI services and external data." },
-        { "t": "Databases", "d": "Schema design, migrations and query tuning for SQL and NoSQL databases." }
+        {
+          "t": "REST API design",
+          "d": "Clean, versioned, documented APIs your front ends and partners can rely on."
+        },
+        {
+          "t": "Microservices & queues",
+          "d": "Asynchronous architectures on RabbitMQ, Kafka or NATS for heavy workloads."
+        },
+        {
+          "t": "Third-party integrations",
+          "d": "Connections to payment providers, CRMs, AI services and external data."
+        },
+        {
+          "t": "Databases",
+          "d": "Schema design, migrations and query tuning for SQL and NoSQL databases."
+        }
       ],
-      "stack": ["Python", "FastAPI", "ASP.NET Core", "Node.js", "RabbitMQ", "Kafka", "PostgreSQL", "Docker"],
-      "use_cases": ["APIs for mobile and web apps", "High-volume data processing pipelines", "Integrating legacy systems", "Backends for AI products"],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "ASP.NET Core",
+        "Node.js",
+        "RabbitMQ",
+        "Kafka",
+        "PostgreSQL",
+        "Docker"
+      ],
+      "use_cases": [
+        "APIs for mobile and web apps",
+        "High-volume data processing pipelines",
+        "Integrating legacy systems",
+        "Backends for AI products"
+      ],
       "faqs": [
-        { "q": "Which languages do you use for backends?", "a": "Mostly Python (FastAPI), C# (ASP.NET Core) and Node.js. We choose based on your team and requirements." },
-        { "q": "Do you write tests and documentation?", "a": "Yes. Automated tests and API documentation are part of every backend we deliver." }
+        {
+          "q": "Which languages do you use for backends?",
+          "a": "Mostly Python (FastAPI), C# (ASP.NET Core) and Node.js. We choose based on your team and requirements."
+        },
+        {
+          "q": "Do you write tests and documentation?",
+          "a": "Yes. Automated tests and API documentation are part of every backend we deliver."
+        }
       ],
-      "related": ["saas-web-apps", "cloud-devops", "workflow-automation"]
+      "related": [
+        "saas-web-apps",
+        "cloud-devops",
+        "workflow-automation"
+      ]
     },
     {
       "slug": "game-development",
@@ -249,18 +602,52 @@
       "headline": "Games with depth, built to be played.",
       "intro": "We're building our own games, Geek Arena and MIC, so we know what it takes to design systems that are fun to master. We develop strategy, multiplayer and casual games, including AI-driven opponents and simulation systems.",
       "deliverables": [
-        { "t": "Game design", "d": "Core loops, progression and balancing that keep players coming back." },
-        { "t": "Multiplayer & matchmaking", "d": "Real-time and turn-based head-to-head play with rankings." },
-        { "t": "AI opponents & simulation", "d": "Adaptive AI and simulation systems for strategy games." },
-        { "t": "Release & live ops", "d": "Store launch, analytics and post-launch updates." }
+        {
+          "t": "Game design",
+          "d": "Core loops, progression and balancing that keep players coming back."
+        },
+        {
+          "t": "Multiplayer & matchmaking",
+          "d": "Real-time and turn-based head-to-head play with rankings."
+        },
+        {
+          "t": "AI opponents & simulation",
+          "d": "Adaptive AI and simulation systems for strategy games."
+        },
+        {
+          "t": "Release & live ops",
+          "d": "Store launch, analytics and post-launch updates."
+        }
       ],
-      "stack": ["C#", ".NET", "C++", "Qt", "Multiplayer backends", "Google Play Console"],
-      "use_cases": ["Strategy and simulation games", "Quiz and trivia battles", "Branded and educational games", "Gamified features in existing apps"],
+      "stack": [
+        "C#",
+        ".NET",
+        "C++",
+        "Qt",
+        "Multiplayer backends",
+        "Google Play Console"
+      ],
+      "use_cases": [
+        "Strategy and simulation games",
+        "Quiz and trivia battles",
+        "Branded and educational games",
+        "Gamified features in existing apps"
+      ],
       "faqs": [
-        { "q": "Do you make games for clients, or only your own?", "a": "Both. Our own titles keep our skills sharp, and we also take on client games and gamified features." },
-        { "q": "Can you add multiplayer to an existing game?", "a": "Often, yes, depending on how it's built. We review the codebase and propose an approach." }
+        {
+          "q": "Do you make games for clients, or only your own?",
+          "a": "Both. Our own titles keep our skills sharp, and we also take on client games and gamified features."
+        },
+        {
+          "q": "Can you add multiplayer to an existing game?",
+          "a": "Often, yes, depending on how it's built. We review the codebase and propose an approach."
+        }
       ],
-      "related": ["mobile-apps", "ui-ux-design", "backend-apis"]
+      "related": [
+        "mobile-apps",
+        "ui-ux-design",
+        "backend-apis"
+      ]
     },
     {
       "slug": "ui-ux-design",
@@ -271,18 +658,51 @@
       "headline": "Design that makes products easy.",
       "intro": "Good design is how a product works, not just how it looks. We map user journeys, wireframe flows and design clean, consistent interfaces for apps and websites, then hand off designs that developers can build exactly.",
       "deliverables": [
-        { "t": "User flows & wireframes", "d": "The structure of every screen, worked out before visual design." },
-        { "t": "UI design", "d": "Polished, on-brand screens for mobile and web." },
-        { "t": "Design systems", "d": "Reusable components, colours and type that keep your product consistent." },
-        { "t": "Clickable prototypes", "d": "Test the experience with real users before you build it." }
+        {
+          "t": "User flows & wireframes",
+          "d": "The structure of every screen, worked out before visual design."
+        },
+        {
+          "t": "UI design",
+          "d": "Polished, on-brand screens for mobile and web."
+        },
+        {
+          "t": "Design systems",
+          "d": "Reusable components, colours and type that keep your product consistent."
+        },
+        {
+          "t": "Clickable prototypes",
+          "d": "Test the experience with real users before you build it."
+        }
       ],
-      "stack": ["Figma", "Prototyping", "Design systems", "Accessibility (WCAG)", "Usability testing"],
-      "use_cases": ["Designing a new app or website", "Redesigning a dated product", "Building a design system", "Validating an idea with a prototype"],
+      "stack": [
+        "Figma",
+        "Prototyping",
+        "Design systems",
+        "Accessibility (WCAG)",
+        "Usability testing"
+      ],
+      "use_cases": [
+        "Designing a new app or website",
+        "Redesigning a dated product",
+        "Building a design system",
+        "Validating an idea with a prototype"
+      ],
       "faqs": [
-        { "q": "Do you only design, or build too?", "a": "Both. We can hand designs over to your developers, or build them ourselves." },
-        { "q": "How many revisions are included?", "a": "We agree on revision rounds up front and work in small reviews, so there are no big surprises." }
+        {
+          "q": "Do you only design, or build too?",
+          "a": "Both. We can hand designs over to your developers, or build them ourselves."
+        },
+        {
+          "q": "How many revisions are included?",
+          "a": "We agree on revision rounds up front and work in small reviews, so there are no big surprises."
+        }
       ],
-      "related": ["web-development", "mobile-apps", "motion-graphics-branding"]
+      "related": [
+        "web-development",
+        "mobile-apps",
+        "motion-graphics-branding"
+      ]
     },
     {
       "slug": "cloud-devops",
@@ -293,18 +713,52 @@
       "headline": "Ship often. Sleep well.",
       "intro": "We set up the infrastructure that takes your software from a laptop to production safely: containers, automated builds and deployments, hosting, domains, SSL and monitoring. Everything is sized to your stage, so you don't pay for scale you don't need yet.",
       "deliverables": [
-        { "t": "Containerisation", "d": "Docker images and setups that run the same everywhere." },
-        { "t": "CI/CD pipelines", "d": "Automatic tests and deployments on every change." },
-        { "t": "Hosting & domains", "d": "Cloud hosting, DNS, email, SSL and CDN configuration." },
-        { "t": "Monitoring & backups", "d": "Uptime checks, logs, alerts and backups, so problems surface early." }
+        {
+          "t": "Containerisation",
+          "d": "Docker images and setups that run the same everywhere."
+        },
+        {
+          "t": "CI/CD pipelines",
+          "d": "Automatic tests and deployments on every change."
+        },
+        {
+          "t": "Hosting & domains",
+          "d": "Cloud hosting, DNS, email, SSL and CDN configuration."
+        },
+        {
+          "t": "Monitoring & backups",
+          "d": "Uptime checks, logs, alerts and backups, so problems surface early."
+        }
       ],
-      "stack": ["Docker", "Linux", "GitHub Actions", "Nginx", "Cloudflare", "PostgreSQL"],
-      "use_cases": ["Moving from manual to automated deployments", "Hosting setup for a new product", "Domain, email and SSL setup", "Reducing hosting costs"],
+      "stack": [
+        "Docker",
+        "Linux",
+        "GitHub Actions",
+        "Nginx",
+        "Cloudflare",
+        "PostgreSQL"
+      ],
+      "use_cases": [
+        "Moving from manual to automated deployments",
+        "Hosting setup for a new product",
+        "Domain, email and SSL setup",
+        "Reducing hosting costs"
+      ],
       "faqs": [
-        { "q": "Which cloud do you use?", "a": "We're provider-neutral. We work with the major clouds, and with simpler, cheaper hosts when they fit better." },
-        { "q": "Can you look after our servers on an ongoing basis?", "a": "Yes, through a monthly maintenance plan." }
+        {
+          "q": "Which cloud do you use?",
+          "a": "We're provider-neutral. We work with the major clouds, and with simpler, cheaper hosts when they fit better."
+        },
+        {
+          "q": "Can you look after our servers on an ongoing basis?",
+          "a": "Yes, through a monthly maintenance plan."
+        }
       ],
-      "related": ["backend-apis", "saas-web-apps", "web-development"]
+      "related": [
+        "backend-apis",
+        "saas-web-apps",
+        "web-development"
+      ]
     },
     {
       "slug": "ai-video-ads",
@@ -315,18 +769,51 @@
       "headline": "Ads that stop the scroll.",
       "intro": "We produce video and image ads for Meta, TikTok, YouTube and Google. AI speeds up scripting, voice, visuals and variations, and editors direct and polish every piece by hand. You get more creatives to test, in less time, without the generic AI look.",
       "deliverables": [
-        { "t": "Ad scripts & hooks", "d": "Platform-native scripts with several hooks to test." },
-        { "t": "AI-assisted production", "d": "AI voiceovers, visuals and B-roll, combined with your own footage." },
-        { "t": "Variations for testing", "d": "Several versions of each concept, in every aspect ratio you need." },
-        { "t": "Performance iteration", "d": "New creative rounds based on what your ad results show." }
+        {
+          "t": "Ad scripts & hooks",
+          "d": "Platform-native scripts with several hooks to test."
+        },
+        {
+          "t": "AI-assisted production",
+          "d": "AI voiceovers, visuals and B-roll, combined with your own footage."
+        },
+        {
+          "t": "Variations for testing",
+          "d": "Several versions of each concept, in every aspect ratio you need."
+        },
+        {
+          "t": "Performance iteration",
+          "d": "New creative rounds based on what your ad results show."
+        }
       ],
-      "stack": ["AI voice", "AI image & video generation", "Premiere Pro", "After Effects", "CapCut"],
-      "use_cases": ["Product launch campaigns", "E-commerce and app-install ads", "UGC-style ads", "Ongoing creative testing"],
+      "stack": [
+        "AI voice",
+        "AI image & video generation",
+        "Premiere Pro",
+        "After Effects",
+        "CapCut"
+      ],
+      "use_cases": [
+        "Product launch campaigns",
+        "E-commerce and app-install ads",
+        "UGC-style ads",
+        "Ongoing creative testing"
+      ],
       "faqs": [
-        { "q": "Will the ads look obviously AI-generated?", "a": "No. AI speeds up production, but an editor directs and finishes every ad." },
-        { "q": "Do you run the ad campaigns too?", "a": "We focus on the creatives and can work alongside your media buyer or agency." }
+        {
+          "q": "Will the ads look obviously AI-generated?",
+          "a": "No. AI speeds up production, but an editor directs and finishes every ad."
+        },
+        {
+          "q": "Do you run the ad campaigns too?",
+          "a": "We focus on the creatives and can work alongside your media buyer or agency."
+        }
       ],
-      "related": ["video-editing", "social-content", "motion-graphics-branding"]
+      "related": [
+        "video-editing",
+        "social-content",
+        "motion-graphics-branding"
+      ]
     },
     {
       "slug": "video-editing",
@@ -337,18 +824,51 @@
       "headline": "Raw footage in, polished story out.",
       "intro": "Send us your footage and we'll turn it into something people watch to the end: tight cuts, colour grading, clean audio, captions, music and graphics, exported for YouTube, Reels, TikTok or presentations.",
       "deliverables": [
-        { "t": "Editing & storytelling", "d": "Pacing and structure that hold attention." },
-        { "t": "Colour & sound", "d": "Colour correction, grading, noise clean-up and mixing." },
-        { "t": "Captions & subtitles", "d": "Accurate captions styled for social, plus translations." },
-        { "t": "Multi-format delivery", "d": "16:9, 9:16 and 1:1 exports from one edit." }
+        {
+          "t": "Editing & storytelling",
+          "d": "Pacing and structure that hold attention."
+        },
+        {
+          "t": "Colour & sound",
+          "d": "Colour correction, grading, noise clean-up and mixing."
+        },
+        {
+          "t": "Captions & subtitles",
+          "d": "Accurate captions styled for social, plus translations."
+        },
+        {
+          "t": "Multi-format delivery",
+          "d": "16:9, 9:16 and 1:1 exports from one edit."
+        }
       ],
-      "stack": ["Premiere Pro", "DaVinci Resolve", "After Effects", "CapCut", "AI transcription"],
-      "use_cases": ["YouTube videos and podcasts", "Corporate and promotional videos", "Event highlights", "Course and tutorial content"],
+      "stack": [
+        "Premiere Pro",
+        "DaVinci Resolve",
+        "After Effects",
+        "CapCut",
+        "AI transcription"
+      ],
+      "use_cases": [
+        "YouTube videos and podcasts",
+        "Corporate and promotional videos",
+        "Event highlights",
+        "Course and tutorial content"
+      ],
       "faqs": [
-        { "q": "How do we send footage?", "a": "Any shared-drive link works. We'll send you a structured upload folder." },
-        { "q": "What's the turnaround?", "a": "Short-form edits usually take 1–3 days. Longer videos depend on length and complexity." }
+        {
+          "q": "How do we send footage?",
+          "a": "Any shared-drive link works. We'll send you a structured upload folder."
+        },
+        {
+          "q": "What's the turnaround?",
+          "a": "Short-form edits usually take 1–3 days. Longer videos depend on length and complexity."
+        }
       ],
-      "related": ["ai-video-ads", "social-content", "ai-video-automation"]
+      "related": [
+        "ai-video-ads",
+        "social-content",
+        "ai-video-automation"
+      ]
     },
     {
       "slug": "ai-video-automation",
@@ -359,18 +879,52 @@
       "headline": "Video content on autopilot.",
       "intro": "For brands and creators who need volume, we build automation pipelines that use LLMs to write scripts, sequence assets, generate voice and assemble videos. A person reviews every video before it's published. Our team runs this same approach in production video workflows.",
       "deliverables": [
-        { "t": "Scripted pipelines", "d": "LLM-driven scripts from your topics, data or product catalogue." },
-        { "t": "Automated assembly", "d": "Asset sequencing, voiceover, captions and rendering, in batches." },
-        { "t": "Review workflow", "d": "A simple approve-or-edit step before anything is published." },
-        { "t": "Publishing-ready output", "d": "Videos organised and ready for your content calendar." }
+        {
+          "t": "Scripted pipelines",
+          "d": "LLM-driven scripts from your topics, data or product catalogue."
+        },
+        {
+          "t": "Automated assembly",
+          "d": "Asset sequencing, voiceover, captions and rendering, in batches."
+        },
+        {
+          "t": "Review workflow",
+          "d": "A simple approve-or-edit step before anything is published."
+        },
+        {
+          "t": "Publishing-ready output",
+          "d": "Videos organised and ready for your content calendar."
+        }
       ],
-      "stack": ["Claude API", "Python", "FFmpeg", "AI voice", "Batch rendering", "REST APIs"],
-      "use_cases": ["Daily short-form content channels", "Product videos from a catalogue", "News and data-driven explainers", "Cutting long videos into clips"],
+      "stack": [
+        "Claude API",
+        "Python",
+        "FFmpeg",
+        "AI voice",
+        "Batch rendering",
+        "REST APIs"
+      ],
+      "use_cases": [
+        "Daily short-form content channels",
+        "Product videos from a catalogue",
+        "News and data-driven explainers",
+        "Cutting long videos into clips"
+      ],
       "faqs": [
-        { "q": "Is automated content any good?", "a": "Automation handles the repetitive steps and a person reviews every video. That keeps quality up and volume high." },
-        { "q": "Can it match our brand style?", "a": "Yes. We set up templates, fonts, colours, voice and tone for your brand." }
+        {
+          "q": "Is automated content any good?",
+          "a": "Automation handles the repetitive steps and a person reviews every video. That keeps quality up and volume high."
+        },
+        {
+          "q": "Can it match our brand style?",
+          "a": "Yes. We set up templates, fonts, colours, voice and tone for your brand."
+        }
       ],
-      "related": ["ai-video-ads", "video-editing", "workflow-automation"]
+      "related": [
+        "ai-video-ads",
+        "video-editing",
+        "workflow-automation"
+      ]
     },
     {
       "slug": "social-content",
@@ -381,18 +935,51 @@
       "headline": "Show up everywhere, consistently.",
       "intro": "We plan and produce social content (Reels, Shorts, TikToks, carousels and posts) in each platform's own style, so your brand shows up consistently without your team spending all week on it.",
       "deliverables": [
-        { "t": "Content planning", "d": "Monthly themes, formats and a posting calendar." },
-        { "t": "Short-form video", "d": "Reels, Shorts and TikToks edited for retention." },
-        { "t": "Graphics & carousels", "d": "On-brand posts and carousels that explain and sell." },
-        { "t": "Repurposing", "d": "One long video turned into many short pieces." }
+        {
+          "t": "Content planning",
+          "d": "Monthly themes, formats and a posting calendar."
+        },
+        {
+          "t": "Short-form video",
+          "d": "Reels, Shorts and TikToks edited for retention."
+        },
+        {
+          "t": "Graphics & carousels",
+          "d": "On-brand posts and carousels that explain and sell."
+        },
+        {
+          "t": "Repurposing",
+          "d": "One long video turned into many short pieces."
+        }
       ],
-      "stack": ["CapCut", "Premiere Pro", "Canva", "Figma", "AI copywriting"],
-      "use_cases": ["Brand awareness for startups", "Personal brands and founders", "Product launches", "Keeping a content calendar full"],
+      "stack": [
+        "CapCut",
+        "Premiere Pro",
+        "Canva",
+        "Figma",
+        "AI copywriting"
+      ],
+      "use_cases": [
+        "Brand awareness for startups",
+        "Personal brands and founders",
+        "Product launches",
+        "Keeping a content calendar full"
+      ],
       "faqs": [
-        { "q": "Do you post for us?", "a": "We deliver ready-to-post content and captions. Posting and community management can be added." },
-        { "q": "How much content do we get each month?", "a": "Packages are flexible, from a few pieces a week to daily posting." }
+        {
+          "q": "Do you post for us?",
+          "a": "We deliver ready-to-post content and captions. Posting and community management can be added."
+        },
+        {
+          "q": "How much content do we get each month?",
+          "a": "Packages are flexible, from a few pieces a week to daily posting."
+        }
       ],
-      "related": ["ai-video-ads", "video-editing", "motion-graphics-branding"]
+      "related": [
+        "ai-video-ads",
+        "video-editing",
+        "motion-graphics-branding"
+      ]
     },
     {
       "slug": "motion-graphics-branding",
@@ -403,18 +990,158 @@
       "headline": "A brand people remember.",
       "intro": "We create logos, visual identities and motion graphics, from animated logos and explainer videos to UI animations, so your brand looks consistent and modern across your website, apps and content.",
       "deliverables": [
-        { "t": "Logo & identity", "d": "Logo, colour palette, typography and usage guidelines." },
-        { "t": "Animated logos & intros", "d": "Logo stings and intros for videos and apps." },
-        { "t": "Explainer animations", "d": "Motion-graphics videos that explain your product simply." },
-        { "t": "UI & web animation", "d": "Micro-interactions and animations for apps and websites." }
+        {
+          "t": "Logo & identity",
+          "d": "Logo, colour palette, typography and usage guidelines."
+        },
+        {
+          "t": "Animated logos & intros",
+          "d": "Logo stings and intros for videos and apps."
+        },
+        {
+          "t": "Explainer animations",
+          "d": "Motion-graphics videos that explain your product simply."
+        },
+        {
+          "t": "UI & web animation",
+          "d": "Micro-interactions and animations for apps and websites."
+        }
       ],
-      "stack": ["After Effects", "Illustrator", "Figma", "Lottie", "CSS & SVG animation"],
-      "use_cases": ["Branding for a new business", "Rebrands", "Product explainer videos", "Animated app and web interfaces"],
+      "stack": [
+        "After Effects",
+        "Illustrator",
+        "Figma",
+        "Lottie",
+        "CSS & SVG animation"
+      ],
+      "use_cases": [
+        "Branding for a new business",
+        "Rebrands",
+        "Product explainer videos",
+        "Animated app and web interfaces"
+      ],
       "faqs": [
-        { "q": "What files do we get?", "a": "Source files plus every format you need: SVG, PNG, video, and Lottie for apps." },
-        { "q": "Can you refresh our existing logo?", "a": "Yes. We can modernise your current identity without losing the recognition you've built." }
+        {
+          "q": "What files do we get?",
+          "a": "Source files plus every format you need: SVG, PNG, video, and Lottie for apps."
+        },
+        {
+          "q": "Can you refresh our existing logo?",
+          "a": "Yes. We can modernise your current identity without losing the recognition you've built."
+        }
       ],
-      "related": ["ui-ux-design", "ai-video-ads", "web-development"]
+      "related": [
+        "ui-ux-design",
+        "ai-video-ads",
+        "web-development"
+      ]
+    }
+  ],
+  "goals": [
+    {
+      "id": "app",
+      "label": "Launch a mobile app",
+      "services": [
+        "mobile-apps",
+        "ui-ux-design",
+        "backend-apis",
+        "cloud-devops"
+      ]
+    },
+    {
+      "id": "website",
+      "label": "Build a website",
+      "services": [
+        "web-development",
+        "ui-ux-design",
+        "motion-graphics-branding"
+      ]
+    },
+    {
+      "id": "saas",
+      "label": "Build a SaaS product",
+      "services": [
+        "saas-web-apps",
+        "backend-apis",
+        "ui-ux-design",
+        "cloud-devops"
+      ]
+    },
+    {
+      "id": "ai-product",
+      "label": "Add AI to my product",
+      "services": [
+        "ai-integration",
+        "rag-knowledge-systems",
+        "ai-agents",
+        "backend-apis"
+      ]
+    },
+    {
+      "id": "support",
+      "label": "Answer customers 24/7",
+      "services": [
+        "ai-agents",
+        "rag-knowledge-systems",
+        "ai-integration"
+      ]
+    },
+    {
+      "id": "automate",
+      "label": "Automate repetitive work",
+      "services": [
+        "workflow-automation",
+        "ai-agents",
+        "data-engineering"
+      ]
+    },
+    {
+      "id": "data",
+      "label": "Make sense of my data",
+      "services": [
+        "data-engineering",
+        "rag-knowledge-systems",
+        "workflow-automation"
+      ]
+    },
+    {
+      "id": "customers",
+      "label": "Get more customers",
+      "services": [
+        "ai-video-ads",
+        "social-content",
+        "web-development",
+        "motion-graphics-branding"
+      ]
+    },
+    {
+      "id": "video",
+      "label": "Make videos",
+      "services": [
+        "video-editing",
+        "ai-video-automation",
+        "ai-video-ads",
+        "motion-graphics-branding"
+      ]
+    },
+    {
+      "id": "brand",
+      "label": "Look more professional",
+      "services": [
+        "motion-graphics-branding",
+        "web-development",
+        "ui-ux-design"
+      ]
+    },
+    {
+      "id": "game",
+      "label": "Build a game",
+      "services": [
+        "game-development",
+        "mobile-apps",
+        "ui-ux-design",
+        "backend-apis"
+      ]
     }
   ]
 }

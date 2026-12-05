@@ -92,17 +92,17 @@ def brand(uid):
 BIGMARK = f'<svg class="blade" viewBox="18 112 546 178" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="{BLADE}"/></svg>'
 
 EMBLEMS = {
-    "book": '<path d="M60 34c-10-8-26-10-42-8v58c16-2 32 0 42 8z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>'
+    "book": '<path class="em-page" d="M60 34c-10-8-26-10-42-8v58c16-2 32 0 42 8z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>'
             '<path d="M60 34c10-8 26-10 42-8v58c-16-2-32 0-42 8z" fill="currentColor"/>'
-            '<path d="M28 42h20M28 52h22M28 62h18M28 72h21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>'
-            '<path d="M84 26h14v36l-7-6-7 6z" fill="var(--red)"/>',
-    "swords": '<path d="M16 28l34 32-34 32" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="square"/>'
-              '<path d="M104 28L70 60l34 32" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="square"/>'
-              '<path d="M60 42l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="var(--red)"/>',
-    "target": '<circle cx="60" cy="60" r="42" fill="none" stroke="currentColor" stroke-width="5"/>'
-              '<circle cx="60" cy="60" r="22" fill="none" stroke="currentColor" stroke-width="5"/>'
-              '<path d="M60 6v24M60 90v24M6 60h24M90 60h24" stroke="currentColor" stroke-width="5"/>'
-              '<circle cx="60" cy="60" r="8" fill="var(--red)"/>',
+            '<path class="em-lines" d="M28 42h20M28 52h22M28 62h18M28 72h21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>'
+            '<path class="em-mark" d="M84 26h14v36l-7-6-7 6z" fill="var(--red)"/>',
+    "swords": '<path class="em-left" d="M16 28l34 32-34 32" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="square"/>'
+              '<path class="em-right" d="M104 28L70 60l34 32" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="square"/>'
+              '<path class="em-spark" d="M60 42l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="var(--red)"/>',
+    "target": '<g class="em-scope"><circle cx="60" cy="60" r="42" fill="none" stroke="currentColor" stroke-width="5"/>'
+              '<path d="M60 6v24M60 90v24M6 60h24M90 60h24" stroke="currentColor" stroke-width="5"/></g>'
+              '<circle class="em-ring" cx="60" cy="60" r="22" fill="none" stroke="currentColor" stroke-width="5"/>'
+              '<circle class="em-dot" cx="60" cy="60" r="8" fill="var(--red)"/>',
 }
 
 
@@ -227,7 +227,8 @@ def cta_band():
 
 def route(steps):
     items = "".join(f'<li><span class="stop" aria-hidden="true"></span><h3>{e(s["t"])}</h3><p>{e(s["d"])}</p></li>' for s in steps)
-    return f'<div class="route"><ol>{items}</ol></div>'
+    return (f'<div class="route"><span class="route__fill" aria-hidden="true"></span>'
+            f'<span class="route__token" aria-hidden="true"></span><ol>{items}</ol></div>')
 
 
 def member(m, full=False):
@@ -279,7 +280,8 @@ def product(p):
 
 def service_row(s):
     c = CATS[s["category"]]
-    return f"""<a class="row" href="/services/{s["slug"]}/" data-cat="{s["category"]}">
+    words = " ".join([s["title"], s["blurb"], s["headline"], " ".join(s["stack"]), c["name"]]).lower()
+    return f"""<a class="row" href="/services/{s["slug"]}/" data-cat="{s["category"]}" data-words="{e(words)}">
   <h3>{e(s["title"])}</h3><span class="row__cat">{e(c["name"])}</span><p>{e(s["blurb"])}</p>{icon("arrow")}
 </a>"""
 
@@ -298,6 +300,47 @@ HOME_PROCESS = [
     {"t": "Build", "d": "Short iterations with a working demo every week."},
     {"t": "Launch", "d": "We ship, measure and keep improving, with support after launch."},
 ]
+
+
+GOALS = SVC.get("goals", [])
+DEFAULT_GOAL = "app"
+
+
+def plan_items(goal_ids):
+    """Services ranked by how many of the chosen goals they serve (ties keep goal order)."""
+    score, order = {}, []
+    for g in GOALS:
+        if g["id"] in goal_ids:
+            for slug in g["services"]:
+                if slug not in score:
+                    order.append(slug)
+                score[slug] = score.get(slug, 0) + 1
+    ranked = sorted(order, key=lambda k: -score[k])[:6]
+    top = max(score.values(), default=1)
+    return "".join(
+        f'<li><a href="/services/{k}/"><span class="plan__bar" style="--w:{score[k] / top:.3f}"></span>'
+        f'<b>{e(BY_SLUG[k]["title"])}</b><span>{e(CATS[BY_SLUG[k]["category"]]["name"])}</span></a></li>'
+        for k in ranked)
+
+
+def planner():
+    chips = "".join(
+        f'<button class="chip" type="button" data-goal="{g["id"]}" data-services="{" ".join(g["services"])}" '
+        f'aria-pressed="{"true" if g["id"] == DEFAULT_GOAL else "false"}">{e(g["label"])}</button>'
+        for g in GOALS)
+    data = json.dumps({s["slug"]: [s["title"], CATS[s["category"]]["name"]] for s in SERVICES}, ensure_ascii=False)
+    return f"""<section class="band band--rule" id="planner"><div class="wrap">
+  {sec_head("What do you need?", "Pick everything that applies. We'll show you which services fit, and you can send the list to us as a starting brief.")}
+  <div class="planner">
+    <div class="goals" role="group" aria-label="Your goals">{chips}</div>
+    <div class="plan">
+      <p class="plan__head" aria-live="polite"><b id="plan-n">{plan_items({DEFAULT_GOAL}).count("<li>")}</b> <span id="plan-label">services fit</span></p>
+      <ol class="plan__list" id="plan-list">{plan_items({DEFAULT_GOAL})}</ol>
+      <a class="btn" id="plan-send" href="/contact/?goals={DEFAULT_GOAL}">Send us this brief {icon("arrow", "ico ico--sm")}</a>
+    </div>
+  </div>
+  <script type="application/json" id="svc-data">{data}</script>
+</div></section>"""
 
 
 def values_html():
@@ -340,6 +383,8 @@ def build_home():
   {sec_head("Three practices, one team", "From the AI behind your operations to the app in your customer's pocket and the ad that brings them in.")}
   <div class="practices">{practices}</div>
 </div></section>
+
+{planner()}
 
 <section class="band band--ink" id="products"><div class="wrap">
   {sec_head("Our own apps, coming to Google Play", "We don't only build for clients. These three are ours, in development now.")}
@@ -388,8 +433,12 @@ def build_services_hub():
     body = f"""
 {phead("Services", f"{len(SERVICES)} services across three practices. Hire us for one piece or for the whole thing.")}
 <section class="band" style="padding-top:40px"><div class="wrap">
-  <div class="tabs" role="group" aria-label="Filter services">{tabs}</div>
+  <div class="filterbar">
+    <div class="tabs" role="group" aria-label="Filter services">{tabs}</div>
+    <label class="search"><span class="sr">Search services</span><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input id="svc-search" type="search" placeholder="Search services" autocomplete="off"></label>
+  </div>
   <div class="rows" id="svc-rows">{"".join(service_row(s) for s in SERVICES)}</div>
+  <p class="empty" id="svc-empty" hidden>Nothing matches that. <a href="/contact/">Describe it to us</a> and we'll tell you if we can help.</p>
 </div></section>
 <section class="band band--rule"><div class="wrap">
   {sec_head("Not sure where to start?", "Most projects combine a few services, such as an app with an AI feature and ads for launch. Describe what you need and we'll suggest the right mix.")}
@@ -482,12 +531,18 @@ def build_about():
     return page("About | KhadimSoft", "KhadimSoft is a software and creative studio. Khadim means “one who serves”. Meet the team.", "/about/", body, active="about")
 
 
+BUDGETS = ["Not sure yet", "Under $1,000", "$1,000 – $5,000", "$5,000 – $15,000", "$15,000+"]
+
+
 def build_contact():
-    options = '<option value="">Choose a service (optional)</option>'
+    groups = ""
     for c in CATEGORIES:
-        opts = "".join(f'<option value="{s["slug"]}">{e(s["title"])}</option>' for s in SERVICES if s["category"] == c["id"])
-        options += f'<optgroup label="{e(c["name"])}">{opts}</optgroup>'
-    options += '<option value="other">Something else</option>'
+        chips = "".join(f'<label class="chip"><input type="checkbox" name="services" value="{s["slug"]}" data-title="{e(s["title"])}"><span>{e(s["title"])}</span></label>'
+                        for s in SERVICES if s["category"] == c["id"])
+        groups += f'<div class="chips__group"><p>{e(c["name"])}</p><div class="chips">{chips}</div></div>'
+    budgets = "".join(f'<label class="chip"><input type="radio" name="budget" value="{e(b)}"{" checked" if i == 0 else ""}><span>{e(b)}</span></label>'
+                      for i, b in enumerate(BUDGETS))
+    goals = json.dumps({g["id"]: g["label"] for g in GOALS}, ensure_ascii=False)
     body = f"""
 {phead("Start a project", "Tell us about it, even if it's only an idea. We reply within a day or two.")}
 <section class="band" style="padding-top:48px"><div class="wrap contact">
@@ -496,21 +551,27 @@ def build_contact():
       <label class="field"><span>Your name</span><input id="f-name" name="name" type="text" autocomplete="name" required></label>
       <label class="field"><span>Email</span><input id="f-email" name="email" type="email" autocomplete="email" required></label>
     </div>
-    <div class="form__row">
-      <label class="field"><span>Service</span><select id="f-service" name="service">{options}</select></label>
-      <label class="field"><span>Budget</span><select id="f-budget" name="budget">
-        <option value="">Not sure yet</option><option>Under $1,000</option><option>$1,000 – $5,000</option><option>$5,000 – $15,000</option><option>$15,000+</option>
-      </select></label>
-    </div>
+    <fieldset class="field"><legend>What do you need? <i>Pick any</i></legend>{groups}</fieldset>
+    <fieldset class="field"><legend>Budget</legend><div class="chips">{budgets}</div></fieldset>
     <label class="field"><span>About the project</span><textarea id="f-message" name="message" rows="6" required placeholder="What are you building, who is it for, and when do you need it?"></textarea></label>
     <div><button class="btn" type="submit">Send message {icon("arrow", "ico ico--sm")}</button></div>
     <p class="form__note" role="status" aria-live="polite">This opens your email app with the message ready to send.</p>
   </form>
   <aside class="aside">
+    <section class="brief" aria-label="Preview of your message">
+      <h3>Your brief</h3>
+      <dl>
+        <dt>From</dt><dd id="b-from" data-empty="Your name">Your name</dd>
+        <dt>Needs</dt><dd id="b-needs" data-empty="Nothing picked yet">Nothing picked yet</dd>
+        <dt>Budget</dt><dd id="b-budget">Not sure yet</dd>
+      </dl>
+      <p id="b-msg" data-empty="Your message will appear here as you type.">Your message will appear here as you type.</p>
+    </section>
     <section><h3>Email</h3><a href="mailto:{EMAIL}">{EMAIL}</a></section>
     <section><h3>What happens next</h3><ol><li>We reply within 1–2 days.</li><li>A short call about your goals.</li><li>A proposal with scope, timeline and cost.</li></ol></section>
     <section><h3>Where we are</h3><p class="muted">Islamabad, Pakistan. Working with clients worldwide, remotely.</p></section>
   </aside>
+  <script type="application/json" id="goal-data">{goals}</script>
 </div></section>
 """
     return page("Contact | KhadimSoft", "Start a project with KhadimSoft: AI systems, apps, websites, AI ads and video.", "/contact/", body, active="contact")

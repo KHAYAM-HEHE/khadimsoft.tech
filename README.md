@@ -9,7 +9,7 @@ All text is stored in `src/data/`:
 | File | What it holds |
 |---|---|
 | `src/data/team.json` | Team members: name, role, bio, skills, photo, LinkedIn/GitHub |
-| `src/data/services.json` | The 3 practices and every service page (copy, deliverables, FAQ…) |
+| `src/data/services.json` | The 3 practices, every service page (copy, deliverables, FAQ…) and the home-page planner goals |
 | `src/data/products.json` | Apps and games, plus their Google Play links once they're live |
 
 After editing, rebuild and publish:
@@ -33,7 +33,7 @@ src/render_images.py  Regenerates PNG icons, logo-1024.png and og-image.png via 
 src/images/og.html  Layout of the social share image
 src/data/           Content
 css/style.css       Styles and animations
-js/main.js          Menu, process line, service filter, contact form
+js/main.js          Menu, hero blade, planner, process line, service search, contact brief
 assets/             Logo (logo.svg, logo-white.svg, logo-1024.png), app icon (favicon.svg + PNGs), og-image.png
 index.html, services/, about/, contact/, privacy.html, 404.html   Generated pages; don't edit by hand
 ```
