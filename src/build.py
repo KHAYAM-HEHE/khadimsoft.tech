@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = Path(__file__).resolve().parent / "data"
 SITE = "https://khadimsoft.tech"
 EMAIL = "hello@khadimsoft.tech"
+ADSENSE = "ca-pub-8274108592284027"
 
 
 def load(name):
@@ -146,6 +147,7 @@ def head(title, desc, path, extra=""):
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="{FONTS}" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="{FONTS}"></noscript>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE}" crossorigin="anonymous"></script>
 {extra}</head>"""
 
 
@@ -579,20 +581,23 @@ def build_contact():
 
 def build_privacy():
     body = f"""
-{phead("Privacy policy", "Last updated December 5, 2026.")}
+{phead("Privacy policy", "Last updated December 13, 2026.")}
 <section class="band" style="padding-top:48px"><div class="wrap prose">
   <p>This policy explains how KhadimSoft ("we", "us") handles information on <a href="{SITE}">khadimsoft.tech</a> and in the apps we publish. Some apps may have their own section or page; where one exists, it adds to this policy.</p>
   <h2>Information we collect</h2>
   <ul>
     <li><strong>Information you give us.</strong> If you email us or use the contact form (which opens your own email app), we receive your name, email address and whatever you include in your message.</li>
-    <li><strong>Website.</strong> This website doesn't use accounts, advertising trackers or analytics cookies. Our hosting provider may keep standard server logs (such as IP address, browser type and pages requested) for security and reliability.</li>
+    <li><strong>Website.</strong> This website doesn't use accounts. It shows ads served by Google AdSense, which may use cookies and similar technologies (see "Advertising" below). Our hosting provider may keep standard server logs (such as IP address, browser type and pages requested) for security and reliability.</li>
     <li><strong>Apps.</strong> Each app collects only what it needs to work. Any personal or device data an app collects is listed in that app's Google Play "Data safety" section and in its own section of this policy.</li>
   </ul>
   <h2>How we use information</h2>
   <ul><li>To reply to your messages and provide our services.</li><li>To run, secure and improve our website and apps.</li><li>To meet legal obligations.</li></ul>
   <p>We do not sell your personal information.</p>
   <h2>Third-party services</h2>
-  <p>Our website loads fonts from Google Fonts and is hosted on GitHub Pages. Our apps may use third-party services such as Google Play services, analytics or crash reporting. Those providers handle data under their own privacy policies.</p>
+  <p>Our website loads fonts from Google Fonts, shows ads from Google AdSense and is hosted on GitHub Pages. Our apps may use third-party services such as Google Play services, analytics or crash reporting. Those providers handle data under their own privacy policies.</p>
+  <h2>Advertising</h2>
+  <p>We use Google AdSense to show ads on this website. Google and its partners use cookies to serve ads based on your previous visits to this and other websites. Google's use of advertising cookies lets it and its partners serve ads to you based on those visits.</p>
+  <p>You can opt out of personalised advertising in <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google's Ads Settings</a>, or opt out of some third-party vendors' cookies at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info</a>. To learn more, see <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses information from sites that use its services</a>.</p>
   <h2>Data retention</h2>
   <p>We keep information only as long as we need it for the purposes above, or as long as the law requires.</p>
   <h2>Children</h2>
