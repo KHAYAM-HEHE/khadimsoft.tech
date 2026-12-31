@@ -13,17 +13,18 @@
     "link": ""
   },
   {
-    "id": "geek-arena",
-    "name": "Geek Arena",
+    "id": "geek-scorer",
+    "name": "Geek Scorer",
     "tag": "Game · Multiplayer",
     "icon": "swords",
     "color": "#A78BFA",
     "color2": "#38BDF8",
-    "desc": "A one-on-one arena for geeks. Challenge anyone head-to-head in battles of knowledge, logic and speed, then climb the ranks.",
-    "features": ["1v1 head-to-head battles", "Rankings and ladders", "Made for geeks"],
-    "status": "In development",
+    "desc": "Live one-on-one quiz duels against real players. Answer questions on flags, maps, history, science and more, and climb the ranks.",
+    "features": ["Live 1v1 duels", "80,000+ questions and 17 minigames", "Free on Android and on the web"],
+    "status": "Available now",
     "platform": "Android",
-    "link": ""
+    "link": "https://play.google.com/store/apps/details?id=tech.khadimsoft.geekscorer",
+    "web": "https://geekscorer.khadimsoft.tech/"
   },
   {
     "id": "mic",

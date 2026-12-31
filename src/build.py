@@ -270,13 +270,15 @@ def product(p):
     feats = "".join(f"<li>{e(f)}</li>" for f in p["features"])
     right = (f'<a class="btn btn--sm" href="{e(p["link"])}" target="_blank" rel="noopener">Get it on Google Play</a>'
              if p.get("link") else f'<span>{e(p["platform"])}</span>')
+    status = (f'<a class="product__web" href="{e(p["web"])}" target="_blank" rel="noopener">Play on the web</a>'
+              if p.get("web") else f'<b>{e(p["status"])}</b>')
     return f"""<article class="product" id="{e(p["id"])}">
   {emblem(p["icon"])}
   <p class="product__tag">{e(p["tag"])}</p>
   <h3>{e(p["name"])}</h3>
   <p class="product__desc">{e(p["desc"])}</p>
   <ul class="product__feats">{feats}</ul>
-  <div class="product__foot"><b>{e(p["status"])}</b>{right}</div>
+  <div class="product__foot">{status}{right}</div>
 </article>"""
 
 
@@ -375,7 +377,7 @@ def build_home():
     <div class="figures">
       <div><b>{len(SERVICES)}</b><span>services</span></div>
       <div><b>{len(CATEGORIES)}</b><span>practices under one roof</span></div>
-      <div><b>{len(PRODUCTS)}</b><span>apps of our own in development</span></div>
+      <div><b>{len(PRODUCTS)}</b><span>apps of our own</span></div>
       <div><b>{len(TEAM)}</b><span>people on the team</span></div>
     </div>
   </div>
@@ -389,7 +391,7 @@ def build_home():
 {planner()}
 
 <section class="band band--ink" id="products"><div class="wrap">
-  {sec_head("Our own apps, coming to Google Play", "We don't only build for clients. These three are ours, in development now.")}
+  {sec_head("Our own apps", "We don't only build for clients. Geek Scorer is out now, and two more are in development.")}
   <div class="products">{"".join(product(p) for p in PRODUCTS)}</div>
 </div></section>
 
@@ -416,7 +418,7 @@ def build_home():
         "description": "Software and creative studio: AI systems, app and web development, AI ads and video editing.",
     })
     return page("KhadimSoft | AI Systems, App & Web Development, AI Ads & Video",
-                "KhadimSoft builds AI systems, mobile apps and web platforms, and produces AI-powered ads and video. Home of Quran & Hadith Scroll, Geek Arena and MIC.",
+                "KhadimSoft builds AI systems, mobile apps and web platforms, and produces AI-powered ads and video. Home of Quran & Hadith Scroll, Geek Scorer and MIC.",
                 "/", body, extra_head=f'<script type="application/ld+json">{ld}</script>\n')
 
 
@@ -514,7 +516,7 @@ def build_about():
   <div>
     <h2>Why “Khadim”</h2>
     <p>In Urdu and Arabic, <i>khadim</i> means one who serves. It's a reminder of what software is for: it should serve the people who use it, not the other way round.</p>
-    <p>So we build things that save people time, make them money or simply make their day a little better. That goes for client work and for our own products: a Quran &amp; Hadith reader for daily reflection, a head-to-head arena for geeks, and a strategy game about running a spy network.</p>
+    <p>So we build things that save people time, make them money or simply make their day a little better. That goes for client work and for our own products: a Quran &amp; Hadith reader for daily reflection, Geek Scorer, a live quiz duel game, and a strategy game about running a spy network.</p>
   </div>
 </div></section>
 

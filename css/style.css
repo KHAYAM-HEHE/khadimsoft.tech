@@ -145,6 +145,8 @@ ul, ol { padding: 0; list-style: none; }
 .product__feats li::before { content: ""; flex: none; width: 8px; height: 8px; background: var(--red); transform: translateY(-1px); }
 .product__foot { display: flex; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px solid color-mix(in srgb, var(--bg) 30%, var(--ink)); font-size: 15px; }
 .product__foot b { color: var(--red); font-weight: 600; }
+.product__web { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.product__foot:has(.btn) { align-items: center; flex-wrap: wrap; }
 .product .btn { background: var(--red); border-color: var(--red); color: var(--on-red); }
 
 /* Route (process) */
