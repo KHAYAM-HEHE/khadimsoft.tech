@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <title>Ad</title>
+  <style>html, body { margin: 0; overflow: hidden; background: transparent; }</style>
+</head>
+<body>
+  <script>
+    // One Adsterra banner for geekscorer.khadimsoft.tech, which opens this page
+    // in a sandboxed frame. It lives on this address, not on the game's own, so
+    // that an ad can never read a player's sign-in or redirect the game.
+    var sizes = {
+      '320x50': 'a3c7ef6ac354aef1e4b8c0b89c1f425c',
+      '160x600': '3b2e84961d364b04e58768e7148bf724',
+      '728x90': 'eab66d9f7ed56f9e6f668bed7123a604'
+    };
+    var size = location.hash.slice(1), key = window !== top && /^https:\/\/geekscorer\.khadimsoft\.tech\//.test(document.referrer) ? sizes[size] : '';
+    function tell(state) { parent.postMessage('na-ad-' + state, '*'); }
+    if (key) {
+      var wh = size.split('x');
+      window.atOptions = { key: key, format: 'iframe', height: +wh[1], width: +wh[0], params: {} };
+      document.write('<script data-cfasync="false" src="https://bauval.org/22/' + key + '" onerror="tell(\'empty\')"><\/script>');
+      // No picture or frame after a while: there was no ad, so give the space back.
+      setTimeout(function () { tell(document.querySelector('iframe, img, ins, a') ? 'shown' : 'empty'); }, 6000);
+    }
+  </script>
+</body>
+</html>
